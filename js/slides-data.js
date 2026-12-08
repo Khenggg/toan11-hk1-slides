@@ -442,6 +442,7 @@
             <a href="formulas.html" class="cta-btn formulas">🃏 Luyện nhớ 30 CT</a>
             <a href="script.html" class="cta-btn teacher">🎙️ Kịch bản GV →</a>
           </div>
+          <a href="exams.html?ch=2" class="cta-btn exams-cta">📝 Kho Đề Kiểm Tra Theo Chặng (3 đề CSC) →</a>
         </div>
 
         <div class="section-label">Bản đồ 5 chặng + Mini-Test (chạm để đi nhanh)</div>
@@ -1259,6 +1260,8 @@
           hint: 'Đây là CSC có u₁ = 18, d = 3, n = 12. Tính S₁₂.',
           explain: String.raw`Số ghế mỗi hàng lập thành CSC với $u_1 = 18,\ d = 3,\ n = 12$.<br>$$S_{12} = \frac{12\,[2\cdot 18 + 11\cdot 3]}{2} = 6\cdot(36 + 33) = 414\text{ ghế}$$`
         })}
+
+        <a href="exams.html?ch=2" class="formula-drill-pill">📝 Làm bộ 3 Đề Kiểm Tra 10 điểm Cấp số cộng →</a>
       `
     },
 

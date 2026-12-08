@@ -1,0 +1,521 @@
+/* ==========================================================================
+   Toán 11 GDPT 2018 — Exam Archive By Chapter (exams.html)
+   Loads on top of css/styles.css · iPhone 14 Ready (390x844px) + A4 Print
+   Strict motion rules: explicit properties only, gated :hover, reduced-motion
+   ========================================================================== */
+
+.header-back-link {
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: border-color 140ms var(--ease-out), color 140ms var(--ease-out);
+}
+
+/* Chapter Filter Rail */
+.ch-filter-rail {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.ch-filter-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.ch-pill {
+  flex-shrink: 0;
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+.ch-pill.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .ch-pill.is-active {
+  color: #0B1120;
+}
+
+.ch-pill-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  border: 1px solid var(--ok-border);
+}
+
+.ch-pill.is-active .ch-pill-tag {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+[data-theme="dark"] .ch-pill.is-active .ch-pill-tag {
+  background: rgba(11, 17, 32, 0.2);
+  color: #0B1120;
+  border-color: rgba(11, 17, 32, 0.35);
+}
+
+/* Exam Switcher Tabs (Đề 1 · Đề 2 · Đề 3) */
+.exam-tabs {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 7px 14px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+}
+
+.exam-tabs[hidden] {
+  display: none;
+}
+
+.exam-tab {
+  min-height: 36px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+.exam-tab.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Exam Info & Matrix Card */
+.exam-meta-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--accent-border);
+  border-top: 4px solid var(--accent);
+  border-radius: 14px;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.exam-meta-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.32;
+  color: var(--ink-primary);
+}
+
+.exam-meta-sub {
+  font-size: 12.2px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.matrix-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.matrix-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
+  text-align: center;
+}
+
+/* Timer + Quick Key + Print Toolbar */
+.exam-tools-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.exam-timer-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.exam-timer-val {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-primary);
+  min-width: 58px;
+  text-align: center;
+}
+
+.exam-timer-val.running {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.exam-timer-val.low-time {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger-ink);
+}
+
+.exam-tool-btn {
+  min-height: 32px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: border-color 140ms var(--ease-out), color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+
+.exam-tool-btn.is-active {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-ink);
+}
+
+/* Quick Answer Key Drawer */
+.quick-key-panel {
+  display: none;
+  background: var(--ok-bg);
+  border: 1.5px solid var(--ok-border);
+  border-radius: 13px;
+  padding: 10px 12px;
+  flex-direction: column;
+  gap: 7px;
+  overflow-x: auto;
+}
+
+.quick-key-panel.show {
+  display: flex;
+}
+
+.quick-key-head {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--ok-ink);
+}
+
+.quick-key-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.2px;
+  color: var(--ok-ink);
+}
+
+.quick-key-table th,
+.quick-key-table td {
+  padding: 5px 6px;
+  border-bottom: 1px dashed rgba(16, 185, 129, 0.35);
+  text-align: left;
+  vertical-align: top;
+}
+
+.quick-key-table tr:last-child td {
+  border-bottom: none;
+}
+
+.quick-key-table .katex {
+  color: inherit;
+}
+
+/* Level Section Banner */
+.level-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border-left: 4px solid var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  margin-top: 4px;
+}
+
+.level-banner[data-lvl="2"] { border-left-color: var(--ok-border); }
+.level-banner[data-lvl="3"] { border-left-color: var(--warn-border); }
+.level-banner[data-lvl="4"] { border-left-color: var(--svg-cot); }
+
+.level-pts {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+/* Individual Question Card */
+.ex-q-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  box-shadow: var(--shadow-card);
+  max-width: 100%;
+  transition: border-color 160ms var(--ease-out);
+}
+
+.ex-q-card.grade-full { border-color: var(--ok-border); }
+.ex-q-card.grade-half { border-color: var(--warn-border); }
+
+.ex-q-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ex-q-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-ink);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.ex-q-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.ex-q-body {
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--ink-primary);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ex-q-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ex-sol-box {
+  display: none;
+  border-radius: 10px;
+  padding: 9px 11px;
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-border);
+  color: var(--ok-ink);
+  font-size: 13px;
+  line-height: 1.54;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ex-sol-box.show {
+  display: block;
+}
+
+.ex-sol-box p {
+  color: inherit;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.ex-sol-box p:last-child {
+  margin-bottom: 0;
+}
+
+.ex-sol-box strong,
+.ex-sol-box .katex {
+  color: inherit;
+}
+
+/* 3-Button Self-Grading Bar */
+.self-grade-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+
+.sg-btn {
+  min-height: 34px;
+  padding: 3px 4px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), color 140ms var(--ease-out);
+}
+
+.sg-btn.is-full {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-ink);
+}
+
+.sg-btn.is-half {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-ink);
+}
+
+.sg-btn.is-zero {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger-ink);
+}
+
+/* Coming Soon Chapter Card */
+.coming-soon-card {
+  background: var(--bg-card);
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 16px;
+  padding: 20px 15px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.coming-soon-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+/* Hover strictly gated */
+@media (hover: hover) and (pointer: fine) {
+  .ch-pill:hover:not(.is-active),
+  .exam-tab:hover:not(.is-active),
+  .exam-tool-btn:hover,
+  .header-back-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+/* ==========================================================================
+   Clean A4 Exam Paper Print Stylesheet
+   ========================================================================== */
+@media print {
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .desktop-toolbar,
+  .slide-header,
+  .ch-filter-rail,
+  .exam-tabs,
+  .exam-tools-row,
+  .ex-q-actions,
+  .self-grade-row,
+  .slide-footer,
+  .hint-box {
+    display: none !important;
+  }
+
+  .viewport-host,
+  .app-shell,
+  .slide-stage {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+  }
+
+  .exam-meta-card,
+  .ex-q-card {
+    break-inside: avoid;
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: none !important;
+    margin-bottom: 10px !important;
+  }
+}

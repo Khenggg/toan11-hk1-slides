@@ -2,10 +2,11 @@
 
 Bộ học liệu **36 slide tương tác** thiết kế chuyên biệt cho **người mới bắt đầu hoàn toàn từ số 0** ôn thi Toán 11 Cuối Học kỳ 1 (thống nhất cho cả 3 bộ sách **Kết nối tri thức**, **Chân trời sáng tạo**, **Cánh diều**), tối ưu tuyệt đối cho màn hình **iPhone 14 (390×844px)** và triển khai trực tiếp trên **GitHub Pages**.
 
-## 3 Đường dẫn GitHub Pages song song
+## 4 Đường dẫn GitHub Pages song song
 
 - **Bản chiếu & tự học cho Học sinh (36 Slide + 5 Mô phỏng động):** [`https://khenggg.github.io/toan11-hk1-slides/`](https://khenggg.github.io/toan11-hk1-slides/)
 - **Phòng Luyện Nhớ 30 Công Thức (Flashcard · Điền mảnh · Tự dò):** [`https://khenggg.github.io/toan11-hk1-slides/formulas.html`](https://khenggg.github.io/toan11-hk1-slides/formulas.html)
+- **Kho Lưu Trữ Đề Kiểm Tra Theo Chặng (3 Đề Cấp số cộng 10 điểm + In A4):** [`https://khenggg.github.io/toan11-hk1-slides/exams.html`](https://khenggg.github.io/toan11-hk1-slides/exams.html)
 - **Bản Kịch bản lời giảng cầm tay cho Giáo viên (khớp 1-to-1):** [`https://khenggg.github.io/toan11-hk1-slides/script.html`](https://khenggg.github.io/toan11-hk1-slides/script.html)
 
 ## Triết lý sư phạm: 16 Micro-Module xen kẽ 1-1 (`I Do → Bước 0 → We Do → You Do`)
@@ -37,12 +38,14 @@ Thay vì nhồi nhét hàng chục slide lý thuyết liền mạch khiến ngư
 toan11-hk1-slides/
 ├── index.html                        # Bản chiếu & tự học cho Học sinh (36 slide · 51 câu tự chấm)
 ├── formulas.html                     # Phòng Luyện Nhớ 30 Công Thức (Lật thẻ · Điền mảnh · Tự dò)
+├── exams.html                        # Kho Lưu Trữ Đề Kiểm Tra Theo Chặng (3 đề CSC · Tự chấm · In A4)
 ├── script.html                       # Bản Kịch bản lời giảng cầm tay cho Giáo viên (36 slide)
 ├── manifest.json                     # Cấu hình PWA (Add to Home Screen trên iPhone 14)
 ├── .nojekyll                         # Giữ nguyên file tĩnh trên GitHub Pages
 ├── css/
 │   ├── styles.css                    # Hệ thống UI chuẩn iPhone 14 (390×844, Sáng/Tối, 0% cắt góc)
 │   ├── formulas.css                  # Style Phòng Luyện Nhớ 30 Công Thức (Flashcard, Cloze, Tự dò)
+│   ├── exams.css                     # Style Kho Đề Kiểm Tra Theo Chặng + @media print A4
 │   └── script.css                    # Style bổ trợ cho chế độ Kịch bản Giáo viên (A-/A+, Timer, 5 thẻ)
 ├── js/
 │   ├── slides-data.js                # 36 slide (18 I Do + 18 Thực hành · 16 Bước 0 + 35 câu luyện)
@@ -50,11 +53,15 @@ toan11-hk1-slides/
 │   ├── app.js                        # Engine bản chiếu Học sinh, chấm điểm tự động & lưu tiến độ
 │   ├── formulas-data.js              # 30 công thức cốt lõi 5 chuyên đề (Flashcard + Cloze + Mẹo nhớ)
 │   ├── formulas-app.js               # Engine 3 chế độ luyện nhớ công thức & lọc ?ch=1..5
+│   ├── exams-data.js                 # Dữ liệu Kho Đề Theo Chặng (Chặng 2: 3 đề CSC × 10 câu + biểu điểm)
+│   ├── exams-app.js                  # Engine Kho Đề (Đếm ngược 45p, Đáp án nhanh, Tự chấm 10đ, In A4)
 │   ├── script-data.js                # Dữ liệu kịch bản lời giảng 36/36 slide đồng bộ 1-to-1
 │   └── script-app.js                 # Engine Kịch bản Giáo viên (A-/A+, Stopwatch, đồng bộ #slide-N)
 ├── docs/
 │   ├── research-toan11-hk1.md        # Tài liệu nghiên cứu chương trình Toán 11 HK1 (GDPT 2018)
-│   └── speaker-script-36-slides.md   # Bản kịch bản lời giảng đầy đủ dạng Markdown (đọc GitHub / in A4)
+│   ├── speaker-script-36-slides.md   # Bản kịch bản lời giảng đầy đủ dạng Markdown (đọc GitHub / in A4)
+│   └── exams/
+│       └── chang-2-cap-so-cong-3-de.md  # Bộ 3 Đề Kiểm Tra Cấp số cộng (10 câu · 10đ + Biểu điểm)
 └── README.md
 ```
 

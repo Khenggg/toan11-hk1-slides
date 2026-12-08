@@ -2142,6 +2142,18 @@ strong {
   color: var(--ink-primary);
 }
 
+.cta-btn.exams-cta {
+  width: 100%;
+  min-height: 40px;
+  margin-top: 7px;
+  background: var(--ok-bg);
+  border: 1.5px solid var(--ok-border);
+  color: var(--ok-ink);
+  font-size: 12.5px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
 /* Inline Step-0 Formula Recall Card inside Practice Slides */
 .practice-card.recall-card {
   border-style: dashed;

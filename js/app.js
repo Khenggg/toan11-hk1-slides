@@ -6,14 +6,40 @@
   const slides = window.SLIDES_DATA || [];
   if (!slides.length) return;
 
-  const practiceMeta = window.PRACTICE_META || { gradedIds: [], totalGraded: 0 };
+  function collectGradedFromSlides(slideList) {
+    const found = [];
+    const seen = new Set();
+    const regex = /class="[^"]*\b(mcq-card|tf-card|sa-card)\b[^"]*"[^>]*data-qid="([^"]+)"/g;
+    slideList.forEach((s) => {
+      const html = s && s.html ? s.html : '';
+      let m;
+      while ((m = regex.exec(html)) !== null) {
+        const cls = m[1];
+        const qid = m[2];
+        if (!seen.has(qid)) {
+          seen.add(qid);
+          const type = cls === 'mcq-card' ? 'mcq' : cls === 'tf-card' ? 'tf' : 'sa';
+          found.push({ id: qid, type });
+        }
+      }
+    });
+    return found;
+  }
+
+  const scannedGraded = collectGradedFromSlides(slides);
+  const practiceMeta = (window.PRACTICE_META && Array.isArray(window.PRACTICE_META.gradedIds) && window.PRACTICE_META.gradedIds.length === scannedGraded.length)
+    ? window.PRACTICE_META
+    : { gradedIds: scannedGraded, totalGraded: scannedGraded.length };
+  const TOTAL_GRADED = practiceMeta.gradedIds.length;
+  const THEORY_COUNT = slides.filter((s) => s.kind === 'theory').length;
+  const PRACTICE_COUNT = slides.filter((s) => s.kind === 'practice').length;
 
   const STORAGE_KEYS = {
-    slide: 'toan11_hk1_slide_idx_v2',
+    slide: 'toan11_hk1_slide_idx_v3',
     theme: 'toan11_hk1_theme',
     view: 'toan11_hk1_desktop_view',
-    checklist: 'toan11_hk1_checklist_v1',
-    practice: 'toan11_hk1_practice_v1'
+    checklist: 'toan11_hk1_checklist_v2',
+    practice: 'toan11_hk1_practice_v3'
   };
 
   /* DOM References */
@@ -41,9 +67,22 @@
   const tocOverlay = document.getElementById('tocOverlay');
   const tocDrawer = document.getElementById('tocDrawer');
   const tocList = document.getElementById('tocList');
+  const tocSubtitle = document.getElementById('tocSubtitle');
   const tocTabBtns = document.querySelectorAll('.toc-tab[data-toc-filter]');
   const tocScoreVal = document.getElementById('tocScoreVal');
   const tocResetPracticeBtn = document.getElementById('tocResetPracticeBtn');
+
+  function syncDynamicTocMeta() {
+    if (tocSubtitle) {
+      tocSubtitle.textContent = `${slides.length} slide · ${THEORY_COUNT} Giảng bài · ${PRACTICE_COUNT} Thực hành`;
+    }
+    tocTabBtns.forEach((btn) => {
+      const f = btn.dataset.tocFilter;
+      if (f === 'all') btn.textContent = `Tất cả (${slides.length})`;
+      else if (f === 'theory') btn.textContent = `Giảng bài · I Do (${THEORY_COUNT})`;
+      else if (f === 'practice') btn.textContent = `Thực hành · Làm ngay (${PRACTICE_COUNT})`;
+    });
+  }
 
   /* State */
   let currentIndex = 0;
@@ -202,7 +241,7 @@
      Practice Score Summary (Synced between TOC Bar & Slide 36 Dashboard)
      ------------------------------------------------------------------------ */
   function computePracticeStats() {
-    const total = practiceMeta.totalGraded || practiceMeta.gradedIds.length;
+    const total = TOTAL_GRADED;
     let correct = 0;
     let attempted = 0;
 
@@ -242,12 +281,12 @@
     }
     if (summarySub) {
       if (attempted === 0) {
-        summarySub.textContent = 'Chạm các nút đáp án ở 12 slide bài tập để tích lũy điểm thực hành của bạn!';
+        summarySub.textContent = `Chạm đáp án ở ${PRACTICE_COUNT} slide Thực hành để tích lũy điểm từng bước nhỏ!`;
       } else if (correct === total) {
-        summarySub.textContent = `Tuyệt đối ${correct}/${total} câu! Bạn đã làm chủ toàn bộ dạng bài Toán 11 Cuối HK1!`;
+        summarySub.textContent = `Tuyệt đối ${correct}/${total} câu! Bạn đã đi trọn hành trình từ số 0 đến làm chủ Toán 11 HK1!`;
       } else {
         const pct = Math.round((correct / total) * 100);
-        summarySub.textContent = `Đã làm ${attempted}/${total} câu · Tỉ lệ đúng hiện tại: ${pct}% (câu Đúng/Sai tính đúng trọn vẹn khi đạt 4/4 ý).`;
+        summarySub.textContent = `Đã làm ${attempted}/${total} câu · Tỉ lệ đúng: ${pct}% (câu Đúng/Sai tính trọn vẹn khi đúng đủ 4/4 ý).`;
       }
     }
   }
@@ -301,7 +340,7 @@
               <button type="button" class="toc-item" data-slide-index="${index}">
                 <span class="toc-num">${pad2(slide.id)}</span>
                 <span class="toc-text-wrap">
-                  ${slide.kind === 'practice' ? '<span class="toc-practice-pill">Bài tập</span>' : ''}
+                  ${slide.kind === 'practice' ? '<span class="toc-practice-pill">We Do → You Do</span>' : '<span class="toc-ido-pill">I Do · Học 1 ý</span>'}
                   <span class="toc-text">${slide.tocTitle}</span>
                 </span>
               </button>`
@@ -693,10 +732,16 @@
      Event Delegation inside Slide Content
      ------------------------------------------------------------------------ */
   slideContent.addEventListener('click', (event) => {
-    /* Open TOC pre-filtered (e.g. Slide 1 "Kho Bài tập (12)") */
+    /* Open TOC pre-filtered (supports both data-open-toc and data-action="open-practice-toc") */
     const openTocBtn = event.target.closest('[data-open-toc]');
     if (openTocBtn) {
       openToc(openTocBtn.dataset.openToc || 'all');
+      return;
+    }
+
+    const openPracticeBtn = event.target.closest('[data-action="open-practice-toc"]');
+    if (openPracticeBtn) {
+      openToc('practice');
       return;
     }
 
@@ -901,7 +946,7 @@
       if (
         el.matches &&
         el.matches(
-          '.formula-card, .math-block, .table-wrap, .katex-display, .quad-card, .compare-card, .step-item, .practice-question, .practice-explain'
+          '.formula-card, .math-block, .table-wrap, .katex-display, .quad-card, .compare-card, .step-item, .practice-question, .practice-explain, .ref-collapse-body'
         )
       ) {
         if (el.scrollWidth > el.clientWidth + 2) {
@@ -1018,8 +1063,20 @@
     return 0;
   }
 
+  /* Re-render KaTeX cleanly when a beginner opens collapsible reference formulas */
+  slideContent.addEventListener(
+    'toggle',
+    (event) => {
+      if (event.target && event.target.matches && event.target.matches('details.ref-collapse') && event.target.open) {
+        renderMath(event.target);
+      }
+    },
+    true
+  );
+
   applyTheme(safeGet(STORAGE_KEYS.theme, 'light'));
   applyDesktopView(safeGet(STORAGE_KEYS.view, 'frame'));
+  syncDynamicTocMeta();
   buildToc();
   updateScoreDisplays();
   renderSlide(getInitialSlideIndex(), { skipHash: true });

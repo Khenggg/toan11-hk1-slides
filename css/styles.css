@@ -1539,15 +1539,20 @@ strong {
 }
 
 .toc-tab {
-  min-height: 36px;
-  padding: 4px 6px;
+  min-height: 38px;
+  padding: 5px 4px;
   border-radius: 8px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--ink-secondary);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
-  white-space: nowrap;
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -1622,6 +1627,39 @@ strong {
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+.toc-footer {
+  flex-shrink: 0;
+  padding: 10px 12px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.toc-teacher-link,
+.toc-script-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.toc-teacher-link:hover,
+.toc-script-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 /* ==========================================================================
@@ -2055,4 +2093,125 @@ strong {
   font-size: 12.5px;
   line-height: 1.48;
   color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   Zero-to-Hero Micro-Module Components (Ref Collapse, Intuition, Teacher CTA)
+   ========================================================================== */
+
+.cta-btn.teacher {
+  width: 100%;
+  min-height: 40px;
+  margin-top: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cta-btn.teacher:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.intuition-box {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 13px;
+  padding: 10px 12px;
+  font-size: 13.8px;
+  line-height: 1.54;
+  color: var(--accent-ink);
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.intuition-box strong {
+  color: inherit;
+}
+
+.intuition-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.toc-ido-pill {
+  display: inline-block;
+  width: fit-content;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-ink);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Collapsible Reference Formulas (Anti-Overload for Beginners) */
+.ref-collapse {
+  background: var(--bg-card);
+  border: 1px dashed var(--border-strong);
+  border-radius: 12px;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.ref-collapse summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 12px;
+  font-size: 12.8px;
+  font-weight: 700;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  user-select: none;
+}
+
+.ref-collapse summary::-webkit-details-marker {
+  display: none;
+}
+
+.ref-collapse summary::after {
+  content: '+';
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.ref-collapse[open] summary {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.ref-collapse[open] summary::after {
+  content: '−';
+}
+
+.ref-collapse-body {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }

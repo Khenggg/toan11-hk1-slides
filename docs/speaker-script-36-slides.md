@@ -1,8 +1,8 @@
 # Kịch Bản Lời Giảng Giáo Viên (36 Slide — Khớp 1-to-1) · Toán 11 Cuối HK1
 
 > **Đối tượng:** Học sinh học lại từ số 0 (GDPT 2018 — KNTT · CTST · Cánh Diều)  
-> **Cấu trúc:** 16 Micro-Module xen kẽ 1-1 (`18 slide I Do` + `18 slide Thực hành We Do → You Do` · 35 câu chấm điểm tự động · 5 Mô phỏng động 60fps)  
-> **Bản chiếu Học sinh:** `index.html` · **Bản cầm tay Giáo viên (iPhone 14):** `script.html`
+> **Cấu trúc:** 16 Micro-Module xen kẽ 1-1 (`I Do` → `Bước 0 Khóa công thức` → `We Do` → `You Do` · 51 câu tự chấm · 5 Mô phỏng động · Phòng 30 Công thức)  
+> **Bản chiếu Học sinh:** `index.html` · **Phòng 30 Công thức:** `formulas.html` · **Bản Giáo viên:** `script.html`
 
 ---
 
@@ -74,6 +74,7 @@
 
 | Bài / Mục | Đáp án chuẩn | Lưu ý lỗi HS hay chọn nhầm |
 |---|---|---|
+| Bước 0 · Khóa CT (rec-1-1) | **B** ($\dfrac{\pi}{180}$) | HS hay đảo ngược thành $180/\pi$ (đó là đổi rad → độ!). |
 | We Do (120° → rad) | $\dfrac{2\pi}{3}$ rad | Rút gọn 120/180 bằng cách chia cả tử và mẫu cho 60. |
 | You Do 1 (q-1-1) | **A** ($\dfrac{\pi}{3}$ rad) | HS hay nhầm 60° với π/6 (nhìn số 6 ở 60°!). Nhắc: 180 ÷ 60 = 3 ⇒ mẫu là 3. |
 | You Do 2 (sa-1-1) | **15** (cm) | Góc đã cho sẵn 1,5 rad nên $l = 10 \times 1{,}5 = 15$; không nhân thêm π. |
@@ -114,6 +115,7 @@
 
 | Bài / Mục | Đáp án chuẩn | Lưu ý lỗi HS hay chọn nhầm |
 |---|---|---|
+| Bước 0 · Khóa CT (rec-1-2) | **C** ($\sin\alpha$) | Nhớ nhanh: $\tan = \sin / \cos$, $\cot = \cos / \sin$. |
 | We Do (cos α = 3/5) | $\sin\alpha = \dfrac{4}{5}$ | Góc phần tư I nên cả sin và cos đều dương. |
 | You Do 1 (q-1-2a) | **B** ($\cos\alpha  0$) | Nhắc lại "Ngang cos, Đứng sin" cho bạn nào chọn nhầm D. |
 | You Do 2 (q-1-2b) | **C** ($-\dfrac{4}{5}$) | Bẫy phổ biến nhất: chọn A (+4/5) vì quên xét dấu góc phần tư II! |
@@ -154,6 +156,7 @@
 
 | Bài / Mục | Đáp án chuẩn | Lưu ý lỗi HS hay chọn nhầm |
 |---|---|---|
+| Bước 0 · Khóa CT (rec-1-3) | **A** ($2\sin^2 a$) | Rất hay quên hệ số 2 trước $\sin^2 a$! |
 | We Do (cos a = 1/2) | $\cos 2a = -\dfrac{1}{2}$ | Bình phương (1/2)² = 1/4 trước rồi mới nhân 2. |
 | You Do 1 (q-1-3) | **D** ($\dfrac{7}{9}$) | Bẫy đáp án A (8/9) do quên số 2; đáp án B (-7/9) do đảo ngược thứ tự $2\sin^2 a - 1$. |
 | You Do 2 (tf-1-3) | **Đ – S – Đ – S** | Ý b sai vì Sin bù giữ dấu +; ý d sai vì Khác π tan, cot giữ dấu +. |
@@ -194,6 +197,7 @@
 
 | Bài / Mục | Đáp án chuẩn | Lưu ý lỗi HS hay chọn nhầm |
 |---|---|---|
+| Bước 0 · Khóa CT (rec-1-4) | **D** ($2\pi$) | Chu kì $\sin, \cos$ là $2\pi/\|a\|$; dễ nhầm $\pi/\|a\|$ của $\tan$! |
 | We Do (sin(2x−π/6)=1/2) | $x = \dfrac{\pi}{6}+k\pi$ hoặc $x = \dfrac{\pi}{2}+k\pi$ | HS hay quên chia đôi $k2\pi$ thành $k\pi$ ở bước cuối. |
 | You Do 1 (q-1-4a) | **A** ($T = \dfrac{2\pi}{3}$) | HS hay nhầm công thức chu kì của $\tan$ ($\pi/\|a\|$) nên chọn nhầm B ($\pi/3$). |
 | You Do 2 (q-1-4b) | **B** ($2$ nghiệm) | 2 nghiệm là $x = \frac{2\pi}{3}$ và $x = \frac{4\pi}{3}$ trên một vòng $[0; 2\pi]$. |
@@ -236,6 +240,7 @@
 
 | Bài / Mục | Đáp án chuẩn | Lưu ý lỗi HS hay chọn nhầm |
 |---|---|---|
+| Bước 0 · Khóa CT (rec-2-1) | **A** ($>$ lớn hơn $0$) | Số sau trừ số trước dương ($u_{n+1} - u_n > 0$) mới là dãy tăng. |
 | We Do (uₙ=(2n+1)/(n+1)) | Dãy số **tăng** | Tách thành $2 - \frac{1}{n+1}$ giúp nhìn ra ngay không bị rối phép quy đồng. |
 | You Do 1 (q-2-1a) | **C** ($u_n = \dfrac{1}{n+1}$) | Mẫu càng to thì phân số càng nhỏ: $1/2 > 1/3 > 1/4 > \dots$ |
 | You Do 2 (q-2-1b) | **D** (Bị chặn, $0 < u_n < 1$) | HS hay quên chặn dưới bởi 0 vì tưởng chỉ cần nhìn $< 1$. |
@@ -276,6 +281,7 @@
 
 | Bài / Mục | Đáp án chuẩn | Lưu ý lỗi HS hay chọn nhầm |
 |---|---|---|
+| Bước 0 · Khóa CT (rec-2-2) | **B** ($(n - 1)d$) | Bẫy kinh điển: chọn nhầm $nd$ (lố mất 1 bậc cầu thang!). |
 | We Do (u₂=5, u₅=14) | $d = 3,\ u_1 = 2$ | Mẹo $u_5 - u_2 = 3d$ nhanh gấp 3 lần giải hệ phương trình. |
 | You Do 1 (q-2-2) | **A** ($610$) | Thay nhầm $20d$ thay vì $19d$ sẽ ra 640 (đáp án D)! |
 | You Do 2 (sa-2-2) | **414** (ghế) | Lỗi hay gặp: tính $u_{12} = 51$ thay vì tổng $S_{12} = 6(36+33) = 414$. |
@@ -316,6 +322,7 @@
 
 | Bài / Mục | Đáp án chuẩn | Lưu ý lỗi HS hay chọn nhầm |
 |---|---|---|
+| Bước 0 · Khóa CT (rec-2-3) | **C** ($1 - q$) | Nhắc HS công thức $S = u_1/(1-q)$ CHỈ dùng khi $\|q\| < 1$. |
 | We Do (đổi 0,(36)) | $\dfrac{4}{11}$ | Rút gọn $\frac{36}{99}$ bằng cách chia tử và mẫu cho 9. |
 | You Do 1 (q-2-3) | **B** ($\dfrac{3}{2}$) | $u_1 = 1, q = \frac{1}{3} \Rightarrow S = \frac{1}{1 - 1/3} = \frac{3}{2}$; hay nhầm sang $\frac{4}{3}$ do chỉ cộng 2 số đầu. |
 | You Do 2 (sa-2-3) | **36** (m) | Bẫy lớn: ra 24 (quên nhân 2 các nhịp lên-xuống) hoặc ra 48 (nhân 2 luôn cả cú rơi đầu 12 m!). |
@@ -356,6 +363,7 @@
 
 | Bài / Mục | Đáp án chuẩn | Lưu ý lỗi HS hay chọn nhầm |
 |---|---|---|
+| Bước 0 · Khóa CT (rec-3-1) | **D** ($u_i + u_{i+1}$) | Điểm giữa là trung bình cộng hai đầu mút (không phải hiệu $u_{i+1} - u_i$!). |
 | You Do 1 (q-3-1) | **C** ($60{,}75$) | Tổng tích $n_i x_i = 2430$; nhớ chia tổng số HS $n = 40$, không chia cho số nhóm $4$! |
 | You Do 2 (sa-3-1) | **10** | Bẫy phổ biến nhất: lấy $19 - 10 = 9$ vì quên hiệu chỉnh ±0,5. |
 
@@ -395,6 +403,7 @@
 
 | Bài / Mục | Đáp án chuẩn | Lưu ý lỗi HS hay chọn nhầm |
 |---|---|---|
+| Bước 0 · Khóa CT (rec-3-2) | **A** ($\Delta_1 + \Delta_2$) | Mẫu là tổng 2 độ chênh lệch để tỉ số luôn nằm trong $[0; 1]$. |
 | We Do (chọn cột & Δ) | Nhóm $[6; 8)$, $u_m=6, h=2, \Delta_1=4, \Delta_2=6$ | Cột trái = 12, cột phải = 10. |
 | You Do (sa-3-2) | **6,8** (nhập `6,8` hoặc `6.8`) | HS hay quên nhân $h = 2$ (nên ra nhầm 6,4) hoặc đổi ngược tử $\Delta_2$ thay vì $\Delta_1$ (ra 7,2). |
 
@@ -434,6 +443,7 @@
 
 | Bài / Mục | Đáp án chuẩn | Lưu ý lỗi HS hay chọn nhầm |
 |---|---|---|
+| Bước 0 · Khóa CT (rec-3-3) | **B** ($C$ — tổng tần số các nhóm trước) | Không lấy tích lũy của chính nhóm chứa $Q_r$! |
 | We Do (Mₑ lớp 11A) | $M_e = 7{,}375$ | $k = 20$, cộng dồn $9 \to 25 \ge 20 \Rightarrow$ nhóm $[6; 8)$, $C = 9$. |
 | You Do (sa-3-3 · Q₃ lớp 11B) | **7,5** (nhập `7,5` hoặc `7.5`) | Lỗi hay gặp: chỉ lấy $C = 14$ (quên cộng thêm 4 ở nhóm đầu!) hoặc quên nhân $h = 2$. |
 
@@ -475,6 +485,7 @@
 
 | Bài / Mục | Đáp án chuẩn | Lưu ý lỗi HS hay chọn nhầm |
 |---|---|---|
+| Bước 0 · Khóa CT (rec-4-1) | **C** (song song với $a$ và $b$) | Áp dụng ngay cho Câu 1 đáy hình thang bên dưới! |
 | We Do ((SAC)∩(SBD)) | Đường thẳng $SO$ ($O = AC \cap BD$) | Luôn ghi rõ "Trong mặt phẳng $(ABCD)$" trước khi cho $AC \cap BD = O$. |
 | You Do 1 (q-4-1) | **D** ($Sx$ qua $S$ và song song $AB, CD$) | Đáy hình thang có $AB \parallel CD$ nên dùng Cách 2 (1 điểm chung $S$ + 2 đường //). |
 | You Do 2 (tf-4-1) | **S – Đ – Đ – Đ** | Ý (a) là bẫy kinh điển: thiếu chữ "đồng phẳng" nên có thể chéo nhau! |
@@ -513,6 +524,7 @@
 
 | Bài / Mục | Đáp án chuẩn | Lưu ý lỗi HS hay chọn nhầm |
 |---|---|---|
+| Bước 0 · Khóa CT (rec-4-2) | **D** ($d \not\subset (P)$) | Khóa ngay dòng hay bị trừ 0,25đ trước khi làm Đúng/Sai & Tự luận! |
 | You Do 1 (tf-4-2) | **S – Đ – S – Đ** | Ý (a) thiếu $d \not\subset (P)$; ý (c) sai vì 2 đường phải CẮT NHAU chứ không phải song song! |
 | Tự luận (essay-4-2) | 3 bước: $MN \parallel (SBC)$, $OM \parallel (SBC)$, $MN \cap OM = M \Rightarrow (OMN) \parallel (SBC)$ | Kiểm tra vở HS xem có đủ dòng $\not\subset (SBC)$ ở cả Bước 1 & Bước 2 không. |
 
@@ -552,6 +564,7 @@
 
 | Bài / Mục | Đáp án chuẩn | Lưu ý lỗi HS hay chọn nhầm |
 |---|---|---|
+| Bước 0 · Khóa CT (rec-4-3) | **A** ($\dfrac{A'B'}{B'C'}$) | Giữ đúng thứ tự tầng mặt phẳng trên/dưới ở cả hai vế. |
 | We Do (Thales KG) | $B'C' = 10$ | Đặt đúng tương ứng tầng $(P)-(Q)$ chia tầng $(Q)-(R)$. |
 | You Do 1 (sa-4-3) | **9** | $\frac{4}{6} = \frac{6}{B'C'} \Rightarrow B'C' = \frac{36}{4} = 9$; nhắc HS không cộng nhầm $6 + 2 = 8$. |
 | You Do 2 (q-4-3) | **C** (Tỉ số độ dài hai đoạn thẳng cùng phương) | Nhớ trực giác "bóng nắng": độ dài, góc vuông và hình tròn đều bị biến dạng! |
@@ -594,6 +607,7 @@
 
 | Bài / Mục | Đáp án chuẩn | Lưu ý lỗi HS hay chọn nhầm |
 |---|---|---|
+| Bước 0 · Khóa CT (rec-5-1) | **B** ($\|q\| < 1$) | Cẩn thận chọn nhầm $q < 1$ vì $q = -2 < 1$ vẫn phân kì! |
 | We Do (phân thức bậc 2) | $\dfrac{3}{2}$ | Cả tử và mẫu cùng bậc 2 ⇒ lấy tỉ số 2 hệ số đầu. |
 | You Do 1 (q-5-1) | **A** ($\dfrac{2}{3}$) | HS quên tách $3^{n+1} = 3\cdot 3^n$ sẽ chọn nhầm B ($2$)! |
 | You Do 2 (sa-5-1) | **3** | HS hay quên mẫu sau khi liên hợp có $+n$ nên chia 1 thành ra 6 thay vì $6/2 = 3$. |
@@ -634,6 +648,7 @@
 
 | Bài / Mục | Đáp án chuẩn | Lưu ý lỗi HS hay chọn nhầm |
 |---|---|---|
+| Bước 0 · Khóa CT (rec-5-2) | **C** ($-x$) | Tiêm nhắc lại dấu trừ khi $x \to -\infty$ ngay trước khi bấm Câu 2! |
 | We Do (khử căn x→2) | $\dfrac{1}{4}$ | Rút gọn $(x-2)$ xong nhớ còn số $1$ trên tử (không phải $0$!). |
 | You Do 1 (q-5-2a) | **B** ($6$) | $x^2 - 9 = (x-3)(x+3) \Rightarrow \lim_{x\to 3}(x+3) = 6$. |
 | You Do 2 (q-5-2b) | **D** ($-2$) | Bẫy đáp án A (+2) khi quên đặt dấu trừ cho $\sqrt{x^2} = -x$ lúc $x \to -\infty$! |
@@ -674,6 +689,7 @@
 
 | Bài / Mục | Đáp án chuẩn | Lưu ý lỗi HS hay chọn nhầm |
 |---|---|---|
+| Bước 0 · Khóa CT (rec-5-3) | **D** ($f(x_0)$) | Áp dụng thẳng công thức này cho bài tìm $m$ ở You Do 1! |
 | You Do 1 (sa-5-3 · Tìm m) | **3** ($m = 3$) | $\lim_{x\to 1} f(x) = 2$, giải $2m - 4 = 2 \Rightarrow m = 3$; hay nhầm dấu chuyển vế thành $2m = -2 \Rightarrow m = -1$. |
 | Tự luận (essay-5-3) | B1: $f(1)=2m-4$ · B2: $\lim_{x\to 1} f(x)=2$ · B3: $2m-4=2 \Rightarrow m=3$ | Nhắc HS luôn viết câu kết luận "Vậy m = 3 thỏa yêu cầu bài toán". |
 | You Do 2 (q-5-3 · GTTG) | **A** (liên tục trên $[0;1]$ và $f(0)\cdot f(1) = -1 < 0$) | $f(0) = 1,\ f(1) = -1 \Rightarrow$ tích bằng $-1 < 0$; đáp án C, D thiếu liên tục & trái dấu. |
@@ -725,6 +741,6 @@
 |---|---|---|
 | Mini-Test Điền số 1 (sa-mt-1) | **3,2** (nhập `3,2` hoặc `3.2`) | $n/2 = 20 \in [2; 4)$ có $C = 8,\ n_p = 20,\ h = 2 \Rightarrow M_e = 2 + \frac{12}{20}\cdot 2 = 3{,}2$. |
 | Mini-Test Điền số 2 (sa-mt-2) | **5/2** (hoặc `2,5`) | Cùng bậc 2 ⇒ tỉ số hệ số đầu $\frac{5}{2} = 2{,}5$. |
-| Tổng kết & Checklist | Tối đa **35 / 35 câu** + **6 / 6 ô Checklist** | Khuyến khích HS bấm "Làm lại tất cả" ở nhà nếu tỉ lệ đúng dưới 80%. |
+| Tổng kết & Checklist | Tối đa **51 / 51 câu** + **6 / 6 ô Checklist** | Khuyến khích HS bấm "Làm lại tất cả" ở nhà nếu tỉ lệ đúng dưới 80%. |
 
 ---

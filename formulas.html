@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F8FAFC" id="metaThemeColor">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Công Thức Toán 11">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231D4ED8'/%3E%3Ctext x='32' y='42' font-family='sans-serif' font-size='26' font-weight='800' fill='%23FFFFFF' text-anchor='middle'%3E30%3C/text%3E%3C/svg%3E">
+  <title>Phòng Luyện Nhớ 30 Công Thức — Toán 11 Cuối HK1</title>
+
+  <!-- Fonts: Be Vietnam Pro + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/formulas.css">
+</head>
+<body>
+  <!-- Desktop-only control bar above the iPhone 14 frame -->
+  <div class="desktop-toolbar" aria-label="Điều khiển hiển thị trên máy tính">
+    <div class="toolbar-brand">
+      <span class="device-dot" aria-hidden="true"></span>
+      <span id="deviceLabel">Luyện Công Thức · iPhone 14</span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="toolbar-btn" id="viewModeBtn" title="Chuyển giữa khung iPhone 14 và mở rộng toàn màn hình">
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="14" height="14" rx="2.5"></rect>
+          <path d="M7 3v14M13 3v14"></path>
+        </svg>
+        <span id="viewModeText">Toàn màn hình</span>
+      </button>
+      <button type="button" class="toolbar-btn" id="desktopThemeBtn" title="Chuyển chế độ Sáng / Tối">
+        <span class="theme-icon" aria-hidden="true">☾</span>
+        <span class="theme-label">Tối</span>
+      </button>
+      <a class="toolbar-btn" href="index.html" style="text-decoration:none">← Về Slide Học</a>
+    </div>
+  </div>
+
+  <!-- Viewport Host -->
+  <div class="viewport-host">
+    <div class="app-shell" id="appShell" role="application" aria-label="Phòng luyện nhớ 30 công thức Toán 11 cuối HK1">
+
+      <!-- 1. TOP HEADER -->
+      <header class="slide-header">
+        <div class="header-left">
+          <span class="topic-badge" id="formulaBadge">Công thức · 30 thẻ</span>
+        </div>
+        <div class="header-right">
+          <a href="index.html" class="header-back-link" title="Quay về bộ 36 slide học">← Slide</a>
+          <button type="button" class="icon-btn" id="mobileThemeBtn" aria-label="Đổi chế độ Sáng hoặc Tối" title="Sáng / Tối">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5"></circle>
+              <path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- 1B. CHAPTER FILTER RAIL -->
+      <nav class="ch-filter-rail" id="chFilterRail" aria-label="Lọc công thức theo chuyên đề">
+        <!-- Rendered dynamically by js/formulas-app.js -->
+      </nav>
+
+      <!-- 1C. 3 ACTIVE RETRIEVAL MODE TABS -->
+      <div class="mode-tabs" role="tablist" aria-label="Chọn chế độ luyện nhớ công thức">
+        <button type="button" class="mode-tab is-active" role="tab" aria-selected="true" data-mode="flashcard">🃏 Lật thẻ</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="cloze">🧩 Điền mảnh</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="cheat">📋 Tự dò</button>
+      </div>
+
+      <!-- 2. MAIN INTERACTIVE STAGE -->
+      <main class="slide-stage" id="formulaStage" tabindex="0">
+        <div class="slide-content" id="formulaContent" aria-live="polite">
+          <!-- Rendered dynamically by js/formulas-app.js -->
+        </div>
+      </main>
+
+      <!-- 3. COMPACT PROGRESS FOOTER -->
+      <footer class="slide-footer">
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="masteryFill"></div>
+        </div>
+        <div class="nav-row" style="justify-content:space-between; padding-top:7px; padding-bottom:9px">
+          <span class="slide-counter" id="masteryText" style="padding:0">Đã thuộc: 0 / 30 thẻ</span>
+          <a href="index.html" class="mini-action-btn" style="text-decoration:none">Học 36 Slide →</a>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <script src="js/formulas-data.js"></script>
+  <script src="js/formulas-app.js"></script>
+</body>
+</html>

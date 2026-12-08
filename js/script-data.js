@@ -65,6 +65,7 @@
       action: String.raw`Bấm lần lượt "Xem bước 1/2" rồi "Xem bước 2/2" ở hộp We Do. Cho lớp 60 giây tự làm trên điện thoại/vở, đi vòng xem 3–4 học sinh nhập câu điền số rồi bấm đáp án chốt trên màn chiếu.`,
       cfu: String.raw`Nếu Câu 2 đề sửa thành $\alpha = 60^\circ$ thay vì $1{,}5$ rad, ta có được lấy $10 \times 60 = 600$ không? (Đáp án: KHÔNG! Phải đổi $60^\circ = \frac{\pi}{3}$ rad trước rồi mới nhân $10$.)`,
       answerKey: [
+        { label: 'Bước 0 · Khóa CT (rec-1-1)', answer: String.raw`<strong>B</strong> ($\dfrac{\pi}{180}$)`, watch: String.raw`HS hay đảo ngược thành $180/\pi$ (đó là đổi rad → độ!).` },
         { label: 'We Do (120° → rad)', answer: String.raw`$\dfrac{2\pi}{3}$ rad`, watch: String.raw`Rút gọn 120/180 bằng cách chia cả tử và mẫu cho 60.` },
         { label: 'You Do 1 (q-1-1)', answer: String.raw`<strong>A</strong> ($\dfrac{\pi}{3}$ rad)`, watch: String.raw`HS hay nhầm 60° với π/6 (nhìn số 6 ở 60°!). Nhắc: 180 ÷ 60 = 3 ⇒ mẫu là 3.` },
         { label: 'You Do 2 (sa-1-1)', answer: String.raw`<strong>15</strong> (cm)`, watch: String.raw`Góc đã cho sẵn 1,5 rad nên $l = 10 \times 1{,}5 = 15$; không nhân thêm π.` }
@@ -100,6 +101,7 @@
       action: String.raw`Mở từng bước We Do. Quan sát học sinh làm Câu 1 & Câu 2; khi chữa Câu 2 hỏi xem ai suýt chọn nhầm đáp án A (+4/5) để cả lớp cùng rút kinh nghiệm vui vẻ.`,
       cfu: String.raw`Nếu bài toán cho $\alpha \in (\pi; \frac{3\pi}{2})$ (góc phần tư III), thì $\sin\alpha$ và $\cos\alpha$ mang dấu gì? (Đáp án: Cả hai đều âm vì nằm bên trái và phía dưới!)`,
       answerKey: [
+        { label: 'Bước 0 · Khóa CT (rec-1-2)', answer: String.raw`<strong>C</strong> ($\sin\alpha$)`, watch: String.raw`Nhớ nhanh: $\tan = \sin / \cos$, $\cot = \cos / \sin$.` },
         { label: 'We Do (cos α = 3/5)', answer: String.raw`$\sin\alpha = \dfrac{4}{5}$`, watch: String.raw`Góc phần tư I nên cả sin và cos đều dương.` },
         { label: 'You Do 1 (q-1-2a)', answer: String.raw`<strong>B</strong> ($\cos\alpha < 0$ và $\sin\alpha > 0$)`, watch: String.raw`Nhắc lại "Ngang cos, Đứng sin" cho bạn nào chọn nhầm D.` },
         { label: 'You Do 2 (q-1-2b)', answer: String.raw`<strong>C</strong> ($-\dfrac{4}{5}$)`, watch: String.raw`Bẫy phổ biến nhất: chọn A (+4/5) vì quên xét dấu góc phần tư II!` }
@@ -135,6 +137,7 @@
       action: String.raw`Mở 2 bước We Do. Chờ lớp làm 90 giây rồi chữa Câu 1 và đọc từng ý a–d của Câu 2 theo đúng khẩu quyết.`,
       cfu: String.raw`Tại sao ở Câu 1 ta không lấy $1 - (\frac{1}{3})^2 = \frac{8}{9}$? (Đáp án: Vì thiếu nhân $2$ trước $\sin^2 a$; công thức đúng là $1 - 2\sin^2 a = 1 - \frac{2}{9} = \frac{7}{9}$!)`,
       answerKey: [
+        { label: 'Bước 0 · Khóa CT (rec-1-3)', answer: String.raw`<strong>A</strong> ($2\sin^2 a$)`, watch: String.raw`Rất hay quên hệ số 2 trước $\sin^2 a$!` },
         { label: 'We Do (cos a = 1/2)', answer: String.raw`$\cos 2a = -\dfrac{1}{2}$`, watch: String.raw`Bình phương (1/2)² = 1/4 trước rồi mới nhân 2.` },
         { label: 'You Do 1 (q-1-3)', answer: String.raw`<strong>D</strong> ($\dfrac{7}{9}$)`, watch: String.raw`Bẫy đáp án A (8/9) do quên số 2; đáp án B (-7/9) do đảo ngược thứ tự $2\sin^2 a - 1$.` },
         { label: 'You Do 2 (tf-1-3)', answer: String.raw`<strong>Đ – S – Đ – S</strong>`, watch: String.raw`Ý b sai vì Sin bù giữ dấu +; ý d sai vì Khác π tan, cot giữ dấu +.` }
@@ -170,6 +173,7 @@
       action: String.raw`Bấm từng bước We Do (1 → 2 → 3), dừng ở Bước 3 hỏi lớp "k2π chia 2 ra gì?". Cho lớp làm 2 câu MCQ rồi chốt đáp án chúc mừng hoàn thành Chặng 1!`,
       cfu: String.raw`Ở Câu 1 ($y = \sin(3x - \frac{\pi}{4})$), số $-\frac{\pi}{4}$ có làm thay đổi chu kì $T$ không? (Đáp án: KHÔNG! Nó chỉ dịch sóng sang phải, chu kì chỉ phụ thuộc hệ số $a = 3$ trước $x$.)`,
       answerKey: [
+        { label: 'Bước 0 · Khóa CT (rec-1-4)', answer: String.raw`<strong>D</strong> ($2\pi$)`, watch: String.raw`Chu kì $\sin, \cos$ là $2\pi/|a|$; dễ nhầm $\pi/|a|$ của $\tan$!` },
         { label: 'We Do (sin(2x−π/6)=1/2)', answer: String.raw`$x = \dfrac{\pi}{6}+k\pi$ hoặc $x = \dfrac{\pi}{2}+k\pi$`, watch: String.raw`HS hay quên chia đôi $k2\pi$ thành $k\pi$ ở bước cuối.` },
         { label: 'You Do 1 (q-1-4a)', answer: String.raw`<strong>A</strong> ($T = \dfrac{2\pi}{3}$)`, watch: String.raw`HS hay nhầm công thức chu kì của $\tan$ ($\pi/|a|$) nên chọn nhầm B ($\pi/3$).` },
         { label: 'You Do 2 (q-1-4b)', answer: String.raw`<strong>B</strong> ($2$ nghiệm)`, watch: String.raw`2 nghiệm là $x = \frac{2\pi}{3}$ và $x = \frac{4\pi}{3}$ trên một vòng $[0; 2\pi]$.` }
@@ -205,6 +209,7 @@
       action: String.raw`Bấm 2 bước We Do. Chờ lớp làm 60 giây, sau đó chữa nhấn mạnh cách đánh giá $0 < \frac{n}{n+1} < 1$ vì tử dương và nhỏ hơn mẫu.`,
       cfu: String.raw`Với $u_n = \frac{n}{n+1}$, liệu có số $n$ nào làm cho $u_n$ vượt quá $1$ được không? (Đáp án: KHÔNG, vì tử $n$ luôn bé hơn mẫu $n+1$ đúng 1 đơn vị!)`,
       answerKey: [
+        { label: 'Bước 0 · Khóa CT (rec-2-1)', answer: String.raw`<strong>A</strong> ($>$ lớn hơn $0$)`, watch: String.raw`Số sau trừ số trước dương ($u_{n+1} - u_n > 0$) mới là dãy tăng.` },
         { label: 'We Do (uₙ=(2n+1)/(n+1))', answer: String.raw`Dãy số <strong>tăng</strong>`, watch: String.raw`Tách thành $2 - \frac{1}{n+1}$ giúp nhìn ra ngay không bị rối phép quy đồng.` },
         { label: 'You Do 1 (q-2-1a)', answer: String.raw`<strong>C</strong> ($u_n = \dfrac{1}{n+1}$)`, watch: String.raw`Mẫu càng to thì phân số càng nhỏ: $1/2 > 1/3 > 1/4 > \dots$` },
         { label: 'You Do 2 (q-2-1b)', answer: String.raw`<strong>D</strong> (Bị chặn, $0 < u_n < 1$)`, watch: String.raw`HS hay quên chặn dưới bởi 0 vì tưởng chỉ cần nhìn $< 1$.` }
@@ -240,6 +245,7 @@
       action: String.raw`Mở 2 bước We Do. Trong lúc học sinh làm Câu 2 (rạp hát), nhắc nhẹ: "Đề hỏi tổng số ghế cả rạp là hỏi $u_{12}$ hay $S_{12}$?" rồi chữa chi tiết.`,
       cfu: String.raw`Ở bài rạp hát Câu 2, nếu đề đổi câu hỏi thành "Hàng ghế cuối cùng (hàng thứ 12) có bao nhiêu ghế?" thì dùng công thức nào và ra mấy? (Đáp án: Dùng $u_{12} = 18 + 11\cdot 3 = 51$ ghế, không dùng $S_{12}$!)`,
       answerKey: [
+        { label: 'Bước 0 · Khóa CT (rec-2-2)', answer: String.raw`<strong>B</strong> ($(n - 1)d$)`, watch: String.raw`Bẫy kinh điển: chọn nhầm $nd$ (lố mất 1 bậc cầu thang!).` },
         { label: 'We Do (u₂=5, u₅=14)', answer: String.raw`$d = 3,\ u_1 = 2$`, watch: String.raw`Mẹo $u_5 - u_2 = 3d$ nhanh gấp 3 lần giải hệ phương trình.` },
         { label: 'You Do 1 (q-2-2)', answer: String.raw`<strong>A</strong> ($610$)`, watch: String.raw`Thay nhầm $20d$ thay vì $19d$ sẽ ra 640 (đáp án D)!` },
         { label: 'You Do 2 (sa-2-2)', answer: String.raw`<strong>414</strong> (ghế)`, watch: String.raw`Lỗi hay gặp: tính $u_{12} = 51$ thay vì tổng $S_{12} = 6(36+33) = 414$.` }
@@ -275,6 +281,7 @@
       action: String.raw`Mở 2 bước We Do. Chờ lớp làm 2 câu rồi hỏi bao nhiêu bạn ra 24 (quên ×2) và bao nhiêu bạn ra 36 — phân tích nhẹ nhàng để cả lớp nhớ đời bài bóng nảy.`,
       cfu: String.raw`Ở bài bóng nảy Câu 2, tại sao số $12$ đầu tiên KHÔNG nhân 2 mà các số $6,\ 3,\ 1{,}5,\dots$ phía sau lại phải nhân 2? (Đáp án: Vì lúc thả từ tay ở độ cao 12 m bóng chỉ rơi xuống 1 lần, còn sau khi chạm đất nó bật lên 6 m rồi lại rơi xuống 6 m!)`,
       answerKey: [
+        { label: 'Bước 0 · Khóa CT (rec-2-3)', answer: String.raw`<strong>C</strong> ($1 - q$)`, watch: String.raw`Nhắc HS công thức $S = u_1/(1-q)$ CHỈ dùng khi $|q| < 1$.` },
         { label: 'We Do (đổi 0,(36))', answer: String.raw`$\dfrac{4}{11}$`, watch: String.raw`Rút gọn $\frac{36}{99}$ bằng cách chia tử và mẫu cho 9.` },
         { label: 'You Do 1 (q-2-3)', answer: String.raw`<strong>B</strong> ($\dfrac{3}{2}$)`, watch: String.raw`$u_1 = 1, q = \frac{1}{3} \Rightarrow S = \frac{1}{1 - 1/3} = \frac{3}{2}$; hay nhầm sang $\frac{4}{3}$ do chỉ cộng 2 số đầu.` },
         { label: 'You Do 2 (sa-2-3)', answer: String.raw`<strong>36</strong> (m)`, watch: String.raw`Bẫy lớn: ra 24 (quên nhân 2 các nhịp lên-xuống) hoặc ra 48 (nhân 2 luôn cả cú rơi đầu 12 m!).` }
@@ -309,6 +316,7 @@
       action: String.raw`Đi một vòng kiểm tra học sinh bấm Casio (gợi ý có thể bấm 1 phân số dài hoặc dùng chế độ thống kê 1-Variable + Frequency ON). Chốt nhanh đáp án 2 câu.`,
       cfu: String.raw`Kiểm tra trực giác: kết quả $\bar{x} = 60{,}75$ có hợp lí với bảng số liệu không? Vì sao? (Đáp án: Rất hợp lí vì hai nhóm đông nhất nằm quanh 50–70 phút, trung bình nằm ngay giữa 60,75!)`,
       answerKey: [
+        { label: 'Bước 0 · Khóa CT (rec-3-1)', answer: String.raw`<strong>D</strong> ($u_i + u_{i+1}$)`, watch: String.raw`Điểm giữa là trung bình cộng hai đầu mút (không phải hiệu $u_{i+1} - u_i$!).` },
         { label: 'You Do 1 (q-3-1)', answer: String.raw`<strong>C</strong> ($60{,}75$)`, watch: String.raw`Tổng tích $n_i x_i = 2430$; nhớ chia tổng số HS $n = 40$, không chia cho số nhóm $4$!` },
         { label: 'You Do 2 (sa-3-1)', answer: String.raw`<strong>10</strong>`, watch: String.raw`Bẫy phổ biến nhất: lấy $19 - 10 = 9$ vì quên hiệu chỉnh ±0,5.` }
       ]
@@ -343,6 +351,7 @@
       action: String.raw`Bấm mở 2 bước We Do để cả lớp chốt chung $u_m, h, \Delta_1, \Delta_2$. Chờ 60 giây học sinh tự tính và nhập đáp án 6,8.`,
       cfu: String.raw`Trước khi bấm "Kiểm tra", nhìn đáp số bạn tính được: nó có nằm trong khoảng từ 6 đến 8 không, và lệch gần phía 6 hơn hay phía 8 hơn? (Đáp án: $6{,}8 \in [6; 8)$, lệch gần 6 hơn vì cột trái 12 cao hơn cột phải 10!)`,
       answerKey: [
+        { label: 'Bước 0 · Khóa CT (rec-3-2)', answer: String.raw`<strong>A</strong> ($\Delta_1 + \Delta_2$)`, watch: String.raw`Mẫu là tổng 2 độ chênh lệch để tỉ số luôn nằm trong $[0; 1]$.` },
         { label: 'We Do (chọn cột & Δ)', answer: String.raw`Nhóm $[6; 8)$, $u_m=6, h=2, \Delta_1=4, \Delta_2=6$`, watch: String.raw`Cột trái = 12, cột phải = 10.` },
         { label: 'You Do (sa-3-2)', answer: String.raw`<strong>6,8</strong> (nhập <code>6,8</code> hoặc <code>6.8</code>)`, watch: String.raw`HS hay quên nhân $h = 2$ (nên ra nhầm 6,4) hoặc đổi ngược tử $\Delta_2$ thay vì $\Delta_1$ (ra 7,2).` }
       ]
@@ -377,6 +386,7 @@
       action: String.raw`Mở 2 bước We Do. Khi học sinh làm You Do, viết gợi ý cộng dồn nhỏ lên góc bảng: "4 → 18 → 34" nếu thấy nhiều bạn lúng túng tìm C, rồi chốt đáp án 7,5.`,
       cfu: String.raw`Ở bài You Do lớp 11B, tại sao $C = 18$ chứ không phải $C = 14$ hay $C = 34$? (Đáp án: Vì đứng trước nhóm $[6; 8)$ có 2 nhóm với tổng tần số $4 + 14 = 18$!)`,
       answerKey: [
+        { label: 'Bước 0 · Khóa CT (rec-3-3)', answer: String.raw`<strong>B</strong> ($C$ — tổng tần số các nhóm trước)`, watch: String.raw`Không lấy tích lũy của chính nhóm chứa $Q_r$!` },
         { label: 'We Do (Mₑ lớp 11A)', answer: String.raw`$M_e = 7{,}375$`, watch: String.raw`$k = 20$, cộng dồn $9 \to 25 \ge 20 \Rightarrow$ nhóm $[6; 8)$, $C = 9$.` },
         { label: 'You Do (sa-3-3 · Q₃ lớp 11B)', answer: String.raw`<strong>7,5</strong> (nhập <code>7,5</code> hoặc <code>7.5</code>)`, watch: String.raw`Lỗi hay gặp: chỉ lấy $C = 14$ (quên cộng thêm 4 ở nhóm đầu!) hoặc quên nhân $h = 2$.` }
       ]
@@ -411,6 +421,7 @@
       action: String.raw`Mở 2 bước We Do. Chờ lớp làm 2 phút rồi chữa: cầm 2 cây bút đặt lệch tầng nhau trong không gian để minh họa cho ý (a) Câu 2 (không có điểm chung nhưng chéo nhau, không song song!).`,
       cfu: String.raw`Muốn kết luận 2 đường thẳng không có điểm chung là song song nhau, ta còn cần thêm điều kiện gì nữa? (Đáp án: Chúng phải <strong>cùng nằm trong một mặt phẳng</strong> / đồng phẳng!)`,
       answerKey: [
+        { label: 'Bước 0 · Khóa CT (rec-4-1)', answer: String.raw`<strong>C</strong> (song song với $a$ và $b$)`, watch: String.raw`Áp dụng ngay cho Câu 1 đáy hình thang bên dưới!` },
         { label: 'We Do ((SAC)∩(SBD))', answer: String.raw`Đường thẳng $SO$ ($O = AC \cap BD$)`, watch: String.raw`Luôn ghi rõ "Trong mặt phẳng $(ABCD)$" trước khi cho $AC \cap BD = O$.` },
         { label: 'You Do 1 (q-4-1)', answer: String.raw`<strong>D</strong> ($Sx$ qua $S$ và song song $AB, CD$)`, watch: String.raw`Đáy hình thang có $AB \parallel CD$ nên dùng Cách 2 (1 điểm chung $S$ + 2 đường //).` },
         { label: 'You Do 2 (tf-4-1)', answer: String.raw`<strong>S – Đ – Đ – Đ</strong>`, watch: String.raw`Ý (a) là bẫy kinh điển: thiếu chữ "đồng phẳng" nên có thể chéo nhau!` }
@@ -445,6 +456,7 @@
       action: String.raw`Cho lớp làm Câu 1 Đúng/Sai rồi chữa ngay. Sang bài Tự luận: bấm "Gợi ý nhanh", cho học sinh 1 phút phác nháp trên vở, rồi bấm mở lần lượt Bước 1 → Bước 2 → Bước 3 để lớp tự dò lỗi thiếu dòng.`,
       cfu: String.raw`Trong bài tự luận vừa làm, ngoài cặp $(MN, OM)$, liệu mình có thể thay $OM$ bằng đường $ON$ được không? (Đáp án: ĐƯỢC! Vì $ON$ là đường trung bình $\triangle SBD \Rightarrow ON \parallel SB \subset (SBC)$ và $ON \cap MN = N$!)`,
       answerKey: [
+        { label: 'Bước 0 · Khóa CT (rec-4-2)', answer: String.raw`<strong>D</strong> ($d \not\subset (P)$)`, watch: String.raw`Khóa ngay dòng hay bị trừ 0,25đ trước khi làm Đúng/Sai & Tự luận!` },
         { label: 'You Do 1 (tf-4-2)', answer: String.raw`<strong>S – Đ – S – Đ</strong>`, watch: String.raw`Ý (a) thiếu $d \not\subset (P)$; ý (c) sai vì 2 đường phải CẮT NHAU chứ không phải song song!` },
         { label: 'Tự luận (essay-4-2)', answer: String.raw`3 bước: $MN \parallel (SBC)$, $OM \parallel (SBC)$, $MN \cap OM = M \Rightarrow (OMN) \parallel (SBC)$`, watch: String.raw`Kiểm tra vở HS xem có đủ dòng $\not\subset (SBC)$ ở cả Bước 1 & Bước 2 không.` }
       ]
@@ -479,6 +491,7 @@
       action: String.raw`Mở bước We Do. Chờ 90 giây lớp làm 2 câu rồi chấm nhanh, khen ngợi lớp đã vượt qua chương Hình học Không gian.`,
       cfu: String.raw`Tại sao trung điểm $M$ của đoạn $AB$ qua phép chiếu song song luôn chiếu thành trung điểm $M'$ của $A'B'$? (Đáp án: Vì phép chiếu song song bảo toàn tỉ số hai đoạn thẳng cùng phương: $\frac{AM}{MB} = 1 \Rightarrow \frac{A'M'}{M'B'} = 1$!)`,
       answerKey: [
+        { label: 'Bước 0 · Khóa CT (rec-4-3)', answer: String.raw`<strong>A</strong> ($\dfrac{A'B'}{B'C'}$)`, watch: String.raw`Giữ đúng thứ tự tầng mặt phẳng trên/dưới ở cả hai vế.` },
         { label: 'We Do (Thales KG)', answer: String.raw`$B'C' = 10$`, watch: String.raw`Đặt đúng tương ứng tầng $(P)-(Q)$ chia tầng $(Q)-(R)$.` },
         { label: 'You Do 1 (sa-4-3)', answer: String.raw`<strong>9</strong>`, watch: String.raw`$\frac{4}{6} = \frac{6}{B'C'} \Rightarrow B'C' = \frac{36}{4} = 9$; nhắc HS không cộng nhầm $6 + 2 = 8$.` },
         { label: 'You Do 2 (q-4-3)', answer: String.raw`<strong>C</strong> (Tỉ số độ dài hai đoạn thẳng cùng phương)`, watch: String.raw`Nhớ trực giác "bóng nắng": độ dài, góc vuông và hình tròn đều bị biến dạng!` }
@@ -514,6 +527,7 @@
       action: String.raw`Mở 2 bước We Do. Khi chữa Câu 2 (sa-5-1), viết nhanh tử số $(n^2+6n) - n^2 = 6n$ và mẫu $\sqrt{n^2+6n}+n$ lên bảng để các bạn mất gốc nhìn rõ từng bước chia cho $n$.`,
       cfu: String.raw`Ở Câu 1 ($\frac{2\cdot 3^n + 1}{3^{n+1} - 2^n}$), tại sao ta chia cho $3^n$ mà không chia cho $2^n$? (Đáp án: Chia cho cơ số lớn nhất $3^n$ để $(\frac{2}{3})^n \to 0$; nếu chia cho $2^n$ thì $(\frac{3}{2})^n \to +\infty$ không tính được!)`,
       answerKey: [
+        { label: 'Bước 0 · Khóa CT (rec-5-1)', answer: String.raw`<strong>B</strong> ($|q| < 1$)`, watch: String.raw`Cẩn thận chọn nhầm $q < 1$ vì $q = -2 < 1$ vẫn phân kì!` },
         { label: 'We Do (phân thức bậc 2)', answer: String.raw`$\dfrac{3}{2}$`, watch: String.raw`Cả tử và mẫu cùng bậc 2 ⇒ lấy tỉ số 2 hệ số đầu.` },
         { label: 'You Do 1 (q-5-1)', answer: String.raw`<strong>A</strong> ($\dfrac{2}{3}$)`, watch: String.raw`HS quên tách $3^{n+1} = 3\cdot 3^n$ sẽ chọn nhầm B ($2$)!` },
         { label: 'You Do 2 (sa-5-1)', answer: String.raw`<strong>3</strong>`, watch: String.raw`HS hay quên mẫu sau khi liên hợp có $+n$ nên chia 1 thành ra 6 thay vì $6/2 = 3$.` }
@@ -549,6 +563,7 @@
       action: String.raw`Bấm mở 3 bước We Do. Sau khi lớp làm Câu 2, hỏi: "Có bạn nào bấm Casio CALC -10^6 để thử lại dấu trừ chưa?" rồi chốt đáp án.`,
       cfu: String.raw`Ở Câu 2, nếu đề đổi $x \to -\infty$ thành $x \to +\infty$ thì đáp án đổi thành số nào? (Đáp án: $+2$, vì khi $x > 0$ thì $\sqrt{4x^2+1} = +x\sqrt{4+\frac{1}{x^2}}$!)`,
       answerKey: [
+        { label: 'Bước 0 · Khóa CT (rec-5-2)', answer: String.raw`<strong>C</strong> ($-x$)`, watch: String.raw`Tiêm nhắc lại dấu trừ khi $x \to -\infty$ ngay trước khi bấm Câu 2!` },
         { label: 'We Do (khử căn x→2)', answer: String.raw`$\dfrac{1}{4}$`, watch: String.raw`Rút gọn $(x-2)$ xong nhớ còn số $1$ trên tử (không phải $0$!).` },
         { label: 'You Do 1 (q-5-2a)', answer: String.raw`<strong>B</strong> ($6$)`, watch: String.raw`$x^2 - 9 = (x-3)(x+3) \Rightarrow \lim_{x\to 3}(x+3) = 6$.` },
         { label: 'You Do 2 (q-5-2b)', answer: String.raw`<strong>D</strong> ($-2$)`, watch: String.raw`Bẫy đáp án A (+2) khi quên đặt dấu trừ cho $\sqrt{x^2} = -x$ lúc $x \to -\infty$!` }
@@ -584,6 +599,7 @@
       action: String.raw`Chờ 90 giây học sinh điền số m = 3, sau đó bấm mở lần lượt 3 bước hộp Tự luận chuẩn biểu điểm. Tiếp tục cho lớp bấm Câu 2 (30 giây) và chốt đáp án.`,
       cfu: String.raw`Trong bài tự luận tìm $m$, nếu đề cho $f(x) = \frac{x^2-1}{x-1}$ khi $x \ne 1$, tại sao không được thay thẳng $x = 1$ ngay dòng đầu mà phải tách $(x-1)(x+1)$? (Đáp án: Vì thay thẳng ra dạng vô định $\frac{0}{0}$ — phải khử $(x-1)$ trước!)`,
       answerKey: [
+        { label: 'Bước 0 · Khóa CT (rec-5-3)', answer: String.raw`<strong>D</strong> ($f(x_0)$)`, watch: String.raw`Áp dụng thẳng công thức này cho bài tìm $m$ ở You Do 1!` },
         { label: 'You Do 1 (sa-5-3 · Tìm m)', answer: String.raw`<strong>3</strong> ($m = 3$)`, watch: String.raw`$\lim_{x\to 1} f(x) = 2$, giải $2m - 4 = 2 \Rightarrow m = 3$; hay nhầm dấu chuyển vế thành $2m = -2 \Rightarrow m = -1$.` },
         { label: 'Tự luận (essay-5-3)', answer: String.raw`B1: $f(1)=2m-4$ · B2: $\lim_{x\to 1} f(x)=2$ · B3: $2m-4=2 \Rightarrow m=3$`, watch: String.raw`Nhắc HS luôn viết câu kết luận "Vậy m = 3 thỏa yêu cầu bài toán".` },
         { label: 'You Do 2 (q-5-3 · GTTG)', answer: String.raw`<strong>A</strong> (liên tục trên $[0;1]$ và $f(0)\cdot f(1) = -1 < 0$)`, watch: String.raw`$f(0) = 1,\ f(1) = -1 \Rightarrow$ tích bằng $-1 < 0$; đáp án C, D thiếu liên tục & trái dấu.` }
@@ -625,7 +641,7 @@
       answerKey: [
         { label: 'Mini-Test Điền số 1 (sa-mt-1)', answer: String.raw`<strong>3,2</strong> (nhập <code>3,2</code> hoặc <code>3.2</code>)`, watch: String.raw`$n/2 = 20 \in [2; 4)$ có $C = 8,\ n_p = 20,\ h = 2 \Rightarrow M_e = 2 + \frac{12}{20}\cdot 2 = 3{,}2$.` },
         { label: 'Mini-Test Điền số 2 (sa-mt-2)', answer: String.raw`<strong>5/2</strong> (hoặc <code>2,5</code>)`, watch: String.raw`Cùng bậc 2 ⇒ tỉ số hệ số đầu $\frac{5}{2} = 2{,}5$.` },
-        { label: 'Tổng kết & Checklist', answer: String.raw`Tối đa <strong>35 / 35 câu</strong> + <strong>6 / 6 ô Checklist</strong>`, watch: String.raw`Khuyến khích HS bấm "Làm lại tất cả" ở nhà nếu tỉ lệ đúng dưới 80%.` }
+        { label: 'Tổng kết & Checklist', answer: String.raw`Tối đa <strong>51 / 51 câu</strong> + <strong>6 / 6 ô Checklist</strong>`, watch: String.raw`Khuyến khích HS bấm "Làm lại tất cả" ở nhà nếu tỉ lệ đúng dưới 80%.` }
       ]
     }
   ];

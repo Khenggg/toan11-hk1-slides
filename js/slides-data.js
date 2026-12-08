@@ -87,6 +87,34 @@
     </div>`;
   }
 
+  function buildFormulaRecallCard({ id, question, options, correctIndex, explain }) {
+    registerGraded(id, 'mcq');
+    const letters = ['A', 'B', 'C', 'D'];
+    const optsHtml = options
+      .map(
+        (opt, idx) => `
+        <button type="button" class="mcq-opt" data-mcq-choice="${idx}">
+          <span class="mcq-letter">${letters[idx]}</span>
+          <span class="mcq-text">${opt}</span>
+        </button>`
+      )
+      .join('');
+
+    return `
+    <div class="practice-card mcq-card recall-card" data-qid="${id}" data-qtype="mcq" data-answer="${correctIndex}">
+      <div class="practice-head">
+        <span class="practice-tag recall">🧠 Bước 0 · Khóa công thức vừa học</span>
+        <span class="practice-status" data-role="status">Điền mảnh</span>
+      </div>
+      <div class="practice-question">${question}</div>
+      <div class="mcq-options">${optsHtml}</div>
+      <div class="practice-explain" data-role="explain"><strong>Chốt nhớ:</strong> ${explain}</div>
+      <div class="practice-actions">
+        <button type="button" class="mini-action-btn" data-action="reset-mcq" hidden>Làm lại câu này</button>
+      </div>
+    </div>`;
+  }
+
   function buildTfCard({ id, tag, intro, items }) {
     registerGraded(id, 'tf');
     const answersStr = items.map((it) => (it.answer ? 'T' : 'F')).join(',');
@@ -410,7 +438,10 @@
             <button type="button" class="cta-btn primary" data-jump="1">Bắt đầu từ số 0</button>
             <button type="button" class="cta-btn practice" data-action="open-practice-toc">Vào thẳng Thực hành</button>
           </div>
-          <a href="script.html" class="cta-btn teacher">Kịch bản lời giảng cho Giáo viên →</a>
+          <div class="hero-cta-sub-row">
+            <a href="formulas.html" class="cta-btn formulas">🃏 Luyện nhớ 30 CT</a>
+            <a href="script.html" class="cta-btn teacher">🎙️ Kịch bản GV →</a>
+          </div>
         </div>
 
         <div class="section-label">Bản đồ 5 chặng + Mini-Test (chạm để đi nhanh)</div>
@@ -506,7 +537,7 @@
           <div class="card-title"><span class="badge-num">3</span> Lời hứa cho người mới: Nhịp học I Do → We Do → You Do</div>
           <div class="flow-steps">
             <div class="flow-step"><span class="step-dot">1</span><span><strong>I Do (1 slide lẻ):</strong> Chỉ học đúng 1 ý trực giác + 1 công thức cốt lõi + 1 lỗi cần tránh.</span></div>
-            <div class="flow-step"><span class="step-dot">2</span><span><strong>We Do (đầu slide chẵn):</strong> Cùng làm 1 ví dụ dẫn dắt có giải thích "vì sao làm vậy".</span></div>
+            <div class="flow-step"><span class="step-dot">2</span><span><strong>Bước 0 + We Do (đầu slide chẵn):</strong> Điền mảnh <strong>khóa công thức vừa học</strong> trong 10 giây, rồi xem ví dụ dẫn dắt.</span></div>
             <div class="flow-step"><span class="step-dot">3</span><span><strong>You Do (ngay sau đó):</strong> Tự bấm đáp án hoặc điền số để chốt kiến thức ngay lập tức!</span></div>
           </div>
         </div>
@@ -588,8 +619,21 @@
       html: String.raw`
         <div>
           <div class="slide-kicker">Chặng 1 · Thực hành 1.1</div>
-          <h2 class="slide-title">Làm ngay: Đổi độ ↔ radian & Tính $l = R\alpha$</h2>
+          <h2 class="slide-title">Làm ngay: Khóa công thức, Đổi góc & Tính $l = R\alpha$</h2>
         </div>
+
+        ${buildFormulaRecallCard({
+          id: 'rec-1-1',
+          question: String.raw`Điền mảnh công thức đổi góc từ độ sang radian vừa học ở Slide 3: $$\alpha_{\text{rad}} = \alpha^\circ \cdot \boxed{?}$$`,
+          options: [
+            String.raw`$\dfrac{180}{\pi}$`,
+            String.raw`$\dfrac{\pi}{180}$`,
+            String.raw`$\dfrac{\pi}{360}$`,
+            String.raw`$\dfrac{2\pi}{180}$`
+          ],
+          correctIndex: 1,
+          explain: String.raw`Nửa vòng $180^\circ = \pi$ rad nên đổi độ sang rad luôn nhân với $\dfrac{\pi}{180}$!`
+        })}
 
         ${buildExampleBox(
           'wedo-1-1',
@@ -678,6 +722,19 @@
           <div class="slide-kicker">Chặng 1 · Thực hành 1.2</div>
           <h2 class="slide-title">Làm ngay: Nhìn góc phần tư & Tính $\cos\alpha$</h2>
         </div>
+
+        ${buildFormulaRecallCard({
+          id: 'rec-1-2',
+          question: String.raw`Điền mảnh khuyết cho công thức định nghĩa $\tan\alpha$ ($\cos\alpha \ne 0$): $$\tan\alpha = \frac{\boxed{?}}{\cos\alpha}$$`,
+          options: [
+            String.raw`$1$`,
+            String.raw`$\cot\alpha$`,
+            String.raw`$\sin\alpha$`,
+            String.raw`$\cos\alpha$`
+          ],
+          correctIndex: 2,
+          explain: String.raw`Nhớ nhanh: "Tang là $\sin$ chia $\cos$" ($\tan\alpha = \dfrac{\sin\alpha}{\cos\alpha}$), còn $\cot\alpha = \dfrac{\cos\alpha}{\sin\alpha}$.`
+        })}
 
         ${buildExampleBox(
           'wedo-1-2',
@@ -780,6 +837,8 @@
           <div class="callout-head">⚠️ Vắc-xin lỗi sai</div>
           Khẩu quyết gọi tên hàm nào thì <strong>chỉ hàm đó giữ nguyên dấu $+$</strong>, các hàm còn lại đổi dấu $-$! Và đừng quên số $2$ trong $1 - \mathbf{2}\sin^2 a$.
         </div>
+
+        <a href="formulas.html?ch=1" class="formula-drill-pill">⚡ Luyện nhớ nhanh công thức Chặng 1 (8 thẻ) →</a>
       `
     },
 
@@ -796,6 +855,19 @@
           <div class="slide-kicker">Chặng 1 · Thực hành 1.3</div>
           <h2 class="slide-title">Làm ngay: Áp dụng Nhân đôi & Khẩu quyết 4 cung</h2>
         </div>
+
+        ${buildFormulaRecallCard({
+          id: 'rec-1-3',
+          question: String.raw`Điền mảnh công thức nhân đôi $\cos 2a$ theo $\sin a$ vừa học ở Slide 7: $$\cos 2a = 1 - \boxed{?}$$`,
+          options: [
+            String.raw`$2\sin^2 a$`,
+            String.raw`$\sin^2 a$`,
+            String.raw`$2\cos^2 a$`,
+            String.raw`$2\sin a$`
+          ],
+          correctIndex: 0,
+          explain: String.raw`Công thức chuẩn: $\cos 2a = 1 - 2\sin^2 a$ — tuyệt đối không quên số $2$ và dấu bình phương!`
+        })}
 
         ${buildExampleBox(
           'wedo-1-3',
@@ -908,6 +980,19 @@
           <h2 class="slide-title">Làm ngay: Chu kì hàm số & Đếm nghiệm PT</h2>
         </div>
 
+        ${buildFormulaRecallCard({
+          id: 'rec-1-4',
+          question: String.raw`Điền mảnh công thức chu kì $T$ của hàm số $y = \sin(ax + b)$ ($a \ne 0$): $$T = \frac{\boxed{?}}{|a|}$$`,
+          options: [
+            String.raw`$\pi$`,
+            String.raw`$\dfrac{\pi}{2}$`,
+            String.raw`$4\pi$`,
+            String.raw`$2\pi$`
+          ],
+          correctIndex: 3,
+          explain: String.raw`Sóng $\sin$ và $\cos$ lặp lại sau mỗi 1 vòng tròn $2\pi$, nên chu kì hàm hợp là $T = \dfrac{2\pi}{|a|}$.`
+        })}
+
         ${buildExampleBox(
           'wedo-1-4',
           'We Do · Làm chung 3 bước',
@@ -1011,6 +1096,19 @@
           <h2 class="slide-title">Làm ngay: Xét dãy tăng/giảm & Bị chặn</h2>
         </div>
 
+        ${buildFormulaRecallCard({
+          id: 'rec-2-1',
+          question: String.raw`Điền dấu đúng để $(u_n)$ là <strong>dãy số tăng</strong> với mọi $n \ge 1$: $$u_{n+1} - u_n \ \boxed{?}\ 0$$`,
+          options: [
+            String.raw`$>$ (lớn hơn $0$)`,
+            String.raw`$<$ (nhỏ hơn $0$)`,
+            String.raw`$=$ (bằng $0$)`,
+            String.raw`$\le$ (nhỏ hơn hoặc bằng $0$)`
+          ],
+          correctIndex: 0,
+          explain: String.raw`Số hạng sau lớn hơn số hạng trước ($u_{n+1} > u_n \iff u_{n+1} - u_n > 0$) thì dãy đang leo dốc (tăng)!`
+        })}
+
         ${buildExampleBox(
           'wedo-2-1',
           'We Do · Làm chung',
@@ -1106,6 +1204,19 @@
           <h2 class="slide-title">Làm ngay: Tìm $u_1, d$ & Tính tổng Cấp số cộng</h2>
         </div>
 
+        ${buildFormulaRecallCard({
+          id: 'rec-2-2',
+          question: String.raw`Điền mảnh công thức số hạng tổng quát của Cấp số cộng (công sai $d$): $$u_n = u_1 + \boxed{?}$$`,
+          options: [
+            String.raw`$nd$`,
+            String.raw`$(n - 1)d$`,
+            String.raw`$(n + 1)d$`,
+            String.raw`$d^{n-1}$`
+          ],
+          correctIndex: 1,
+          explain: String.raw`Từ bậc 1 lên bậc $n$ chỉ bước thêm đúng $(n-1)$ bậc cầu thang: $u_n = u_1 + (n-1)d$!`
+        })}
+
         ${buildExampleBox(
           'wedo-2-2',
           'We Do · Làm chung',
@@ -1184,6 +1295,8 @@
           <strong>1)</strong> Công thức $S = \dfrac{u_1}{1-q}$ <strong>CHỈ dùng khi $|q| < 1$</strong>.<br>
           <strong>2)</strong> Bài toán bóng nảy: sau lần rơi đầu, mỗi nhịp bóng đều <strong>nảy lên rồi lại rơi xuống</strong> ($\times 2$)!
         </div>
+
+        <a href="formulas.html?ch=2" class="formula-drill-pill">⚡ Luyện nhớ nhanh công thức Chặng 2 (6 thẻ) →</a>
       `
     },
 
@@ -1200,6 +1313,19 @@
           <div class="slide-kicker">Chặng 2 · Thực hành 2.3</div>
           <h2 class="slide-title">Làm ngay: Tổng CSN lùi vô hạn & Bài toán bóng nảy</h2>
         </div>
+
+        ${buildFormulaRecallCard({
+          id: 'rec-2-3',
+          question: String.raw`Điền mẫu số cho tổng Cấp số nhân lùi vô hạn ($|q| < 1$): $$S = \frac{u_1}{\boxed{?}}$$`,
+          options: [
+            String.raw`$1 + q$`,
+            String.raw`$q - 1$`,
+            String.raw`$1 - q$`,
+            String.raw`$1 - q^2$`
+          ],
+          correctIndex: 2,
+          explain: String.raw`Công thức vàng của CSN lùi vô hạn ($|q|<1$): $S = \dfrac{u_1}{1 - q}$.`
+        })}
 
         ${buildExampleBox(
           'wedo-2-3',
@@ -1295,6 +1421,19 @@
           <div class="slide-kicker">Chặng 3 · Thực hành 3.1</div>
           <h2 class="slide-title">Làm ngay: Tính $\bar{x}$ của 40 HS & Độ dài nhóm hiệu chỉnh</h2>
         </div>
+
+        ${buildFormulaRecallCard({
+          id: 'rec-3-1',
+          question: String.raw`Điền tử số cho công thức giá trị đại diện $x_i$ của nhóm $[u_i; u_{i+1})$: $$x_i = \frac{\boxed{?}}{2}$$`,
+          options: [
+            String.raw`$u_{i+1} - u_i$`,
+            String.raw`$u_i \cdot u_{i+1}$`,
+            String.raw`$n_i + u_i$`,
+            String.raw`$u_i + u_{i+1}$`
+          ],
+          correctIndex: 3,
+          explain: String.raw`Điểm giữa của nhóm là trung bình cộng hai đầu mút: $x_i = \dfrac{u_i + u_{i+1}}{2}$.`
+        })}
 
         <div class="table-wrap">
           <table class="data-table">
@@ -1399,6 +1538,19 @@
           <h2 class="slide-title">Làm ngay: Tìm cột cao nhất & Tính Mốt $M_o$</h2>
         </div>
 
+        ${buildFormulaRecallCard({
+          id: 'rec-3-2',
+          question: String.raw`Điền mẫu số cho công thức Mốt ($\Delta_1 = n_m - n_{m-1},\ \Delta_2 = n_m - n_{m+1}$): $$M_o = u_m + \frac{\Delta_1}{\boxed{?}}\cdot h$$`,
+          options: [
+            String.raw`$\Delta_1 + \Delta_2$`,
+            String.raw`$\Delta_1 - \Delta_2$`,
+            String.raw`$n_m + n_{m-1}$`,
+            String.raw`$\Delta_1 \cdot \Delta_2$`
+          ],
+          correctIndex: 0,
+          explain: String.raw`Mẫu số là tổng hai độ chênh lệch $\Delta_1 + \Delta_2$ để phân số luôn nằm trong $[0; 1]$!`
+        })}
+
         <div class="table-wrap">
           <table class="data-table">
             <thead>
@@ -1487,6 +1639,8 @@
           <div class="callout-head">⚠️ Vắc-xin lỗi hay nhầm nhất</div>
           <strong>$C$ là tổng các nhóm TRƯỚC nhóm chứa $Q$</strong> (nên $k - C \ge 0$). Nếu bạn lấy nhầm tích lũy của chính nhóm đó thì tử số sẽ bị âm ngay!
         </div>
+
+        <a href="formulas.html?ch=3" class="formula-drill-pill">⚡ Luyện nhớ nhanh công thức Chặng 3 (5 thẻ) →</a>
       `
     },
 
@@ -1503,6 +1657,19 @@
           <div class="slide-kicker">Chặng 3 · Thực hành 3.3</div>
           <h2 class="slide-title">Làm ngay: Tính Trung vị $M_e$ & Tứ phân vị $Q_3$</h2>
         </div>
+
+        ${buildFormulaRecallCard({
+          id: 'rec-3-3',
+          question: String.raw`Trong công thức chung $Q_r = u_m + \dfrac{\frac{rn}{4} - \boxed{?}}{n_m}\cdot h$, ô trống là đại lượng nào?`,
+          options: [
+            String.raw`$n_m$ (tần số chính nhóm đó)`,
+            String.raw`$C$ (tổng tần số các nhóm trước)`,
+            String.raw`$n$ (tổng số phần tử cả mẫu)`,
+            String.raw`$h$ (độ dài của nhóm đó)`
+          ],
+          correctIndex: 1,
+          explain: String.raw`Chữ $C$ là tổng tần số các nhóm đứng TRƯỚC nhóm chứa $Q_r$ — nhớ để tử số luôn không âm!`
+        })}
 
         ${buildExampleBox(
           'wedo-3-3',
@@ -1610,6 +1777,19 @@
           <h2 class="slide-title">Làm ngay: Giao tuyến 2 mặt phẳng & Vị trí 2 đường</h2>
         </div>
 
+        ${buildFormulaRecallCard({
+          id: 'rec-4-1',
+          question: String.raw`Nếu $(P)\supset a$, $(Q)\supset b$ với $a \parallel b$ và $M \in (P)\cap(Q)$ thì giao tuyến đi qua $M$ và: $$\boxed{?}$$`,
+          options: [
+            String.raw`cắt cả hai đường $a$ và $b$`,
+            String.raw`vuông góc với $a$ và $b$`,
+            String.raw`song song với $a$ và $b$`,
+            String.raw`chéo nhau với $a$ và $b$`
+          ],
+          correctIndex: 2,
+          explain: String.raw`Cách 2 tìm giao tuyến: 1 điểm chung $M$ + 2 đường song song $a \parallel b \Rightarrow$ giao tuyến qua $M$ và song song $a, b$!`
+        })}
+
         ${buildExampleBox(
           'wedo-4-1',
           'We Do · Làm chung',
@@ -1707,6 +1887,8 @@
           <strong>1)</strong> Quên dòng $d \not\subset (P)$ bị trừ ngay $0{,}25$ điểm!<br>
           <strong>2)</strong> Nếu $a \parallel b$ (không cắt nhau) thì KHÔNG đủ chứng minh $(P) \parallel (Q)$ (tưởng tượng 2 trang sách gập quanh cùng gáy song song!).
         </div>
+
+        <a href="formulas.html?ch=4" class="formula-drill-pill">⚡ Luyện nhớ nhanh công thức Chặng 4 (5 thẻ) →</a>
       `
     },
 
@@ -1723,6 +1905,19 @@
           <div class="slide-kicker">Chặng 4 · Thực hành 4.2</div>
           <h2 class="slide-title">Làm ngay: Đúng/Sai trị bẫy & Chứng minh $(OMN) \parallel (SBC)$</h2>
         </div>
+
+        ${buildFormulaRecallCard({
+          id: 'rec-4-2',
+          question: String.raw`Để chứng minh $d \parallel (P)$ khi đã có $d \parallel a$ và $a \subset (P)$, dòng thứ 3 hay bị quên nhất là: $$\boxed{?}$$`,
+          options: [
+            String.raw`$d \cap a \ne \emptyset$`,
+            String.raw`$a \not\subset (P)$`,
+            String.raw`$d$ chéo $a$`,
+            String.raw`$d \not\subset (P)$`
+          ],
+          correctIndex: 3,
+          explain: String.raw`Phải ghi đủ 3 dòng: $d \not\subset (P)$, $d \parallel a$, $a \subset (P)$ — thiếu $d \not\subset (P)$ bị trừ ngay $0{,}25$ điểm!`
+        })}
 
         ${buildTfCard({
           id: 'tf-4-2',
@@ -1836,6 +2031,19 @@
           <h2 class="slide-title">Làm ngay: Tính đoạn thẳng Thales KG & Nhận diện Phép chiếu</h2>
         </div>
 
+        ${buildFormulaRecallCard({
+          id: 'rec-4-3',
+          question: String.raw`Ba mặt phẳng song song $(P)\parallel(Q)\parallel(R)$ chắn 2 cát tuyến theo Định lí Thales KG: $$\frac{AB}{BC} = \boxed{?}$$`,
+          options: [
+            String.raw`$\dfrac{A'B'}{B'C'}$`,
+            String.raw`$\dfrac{B'C'}{A'B'}$`,
+            String.raw`$\dfrac{A'C'}{A'B'}$`,
+            String.raw`$\dfrac{A'B'}{A'C'}$`
+          ],
+          correctIndex: 0,
+          explain: String.raw`Đặt đúng thứ tự tầng mặt phẳng tương ứng: $\dfrac{AB}{BC} = \dfrac{A'B'}{B'C'}$!`
+        })}
+
         ${buildExampleBox(
           'wedo-4-3',
           'We Do · Làm chung',
@@ -1927,6 +2135,19 @@
           <h2 class="slide-title">Làm ngay: Giới hạn phân thức, lũy thừa & căn thức</h2>
         </div>
 
+        ${buildFormulaRecallCard({
+          id: 'rec-5-1',
+          question: String.raw`Điền điều kiện đúng cho giới hạn lũy thừa gốc vừa học ở Slide 29: $$\lim q^n = 0 \quad \text{khi } \boxed{?}$$`,
+          options: [
+            String.raw`$|q| > 1$`,
+            String.raw`$|q| < 1$`,
+            String.raw`$q > 0$`,
+            String.raw`$q < 1$`
+          ],
+          correctIndex: 1,
+          explain: String.raw`Chỉ khi $-1 < q < 1$ (tức $|q| < 1$) thì $q^n$ mới nhỏ dần về $0$!`
+        })}
+
         ${buildExampleBox(
           'wedo-5-1',
           'We Do · Làm chung',
@@ -2006,6 +2227,8 @@
           <div class="callout-head">🧮 Mẹo kiểm tra 5 giây bằng Casio CALC</div>
           Nhập biểu thức → bấm <code>CALC</code>: nếu $x \to 2$ thì nhập <code>2.0001</code>; nếu $x \to -\infty$ thì nhập <code>-10^6</code> để đối chiếu dấu và đáp số!
         </div>
+
+        <a href="formulas.html?ch=5" class="formula-drill-pill">⚡ Luyện nhớ nhanh công thức Chặng 5 (6 thẻ) →</a>
       `
     },
 
@@ -2022,6 +2245,19 @@
           <div class="slide-kicker">Chặng 5 · Thực hành 5.2</div>
           <h2 class="slide-title">Làm ngay: Khử dạng $\dfrac{0}{0}$ & Tính giới hạn $x \to -\infty$</h2>
         </div>
+
+        ${buildFormulaRecallCard({
+          id: 'rec-5-2',
+          question: String.raw`Khóa bẫy số 1: Khi $x \to -\infty$ ($x < 0$), đưa $x^2$ ra khỏi căn bậc hai ta được: $$\sqrt{x^2} = |x| = \boxed{?}$$`,
+          options: [
+            String.raw`$+x$`,
+            String.raw`$x^2$`,
+            String.raw`$-x$`,
+            String.raw`$-x^2$`
+          ],
+          correctIndex: 2,
+          explain: String.raw`Vì $x < 0$ mà căn bậc hai không âm nên $\sqrt{x^2} = |x| = \mathbf{-x}$ (có dấu trừ phía trước!).`
+        })}
 
         ${buildExampleBox(
           'wedo-5-2',
@@ -2126,6 +2362,19 @@
           <div class="slide-kicker">Chặng 5 · Thực hành 5.3</div>
           <h2 class="slide-title">Làm ngay: Tìm $m$ để hàm liên tục & Dùng Định lí GTTG</h2>
         </div>
+
+        ${buildFormulaRecallCard({
+          id: 'rec-5-3',
+          question: String.raw`Điền vế phải cho điều kiện hàm số $y = f(x)$ liên tục tại điểm $x_0$: $$\lim_{x \to x_0} f(x) = \boxed{?}$$`,
+          options: [
+            String.raw`$0$`,
+            String.raw`$x_0$`,
+            String.raw`$1$`,
+            String.raw`$f(x_0)$`
+          ],
+          correctIndex: 3,
+          explain: String.raw`Giới hạn hai bên tiến về $x_0$ phải khớp khít đúng giá trị $f(x_0)$ thì đồ thị mới liền nét!`
+        })}
 
         ${buildShortAnswerCard({
           id: 'sa-5-3',
@@ -2310,7 +2559,7 @@
           <div class="score-summary-top">
             <div>
               <div class="section-label" style="margin:0">Tổng kết điểm thực hành (18 slide)</div>
-              <div class="score-big" id="summaryScoreText">0 / 35 câu đúng</div>
+              <div class="score-big" id="summaryScoreText">0 / 51 câu đúng</div>
             </div>
             <button type="button" class="mini-action-btn" id="summaryResetPracticeBtn">Làm lại tất cả</button>
           </div>

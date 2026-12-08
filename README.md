@@ -2,24 +2,26 @@
 
 Bộ học liệu **36 slide tương tác** thiết kế chuyên biệt cho **người mới bắt đầu hoàn toàn từ số 0** ôn thi Toán 11 Cuối Học kỳ 1 (thống nhất cho cả 3 bộ sách **Kết nối tri thức**, **Chân trời sáng tạo**, **Cánh diều**), tối ưu tuyệt đối cho màn hình **iPhone 14 (390×844px)** và triển khai trực tiếp trên **GitHub Pages**.
 
-## 2 Đường dẫn GitHub Pages song song
+## 3 Đường dẫn GitHub Pages song song
 
-- **Bản chiếu & tự học cho Học sinh:** [`https://khenggg.github.io/toan11-hk1-slides/`](https://khenggg.github.io/toan11-hk1-slides/)
+- **Bản chiếu & tự học cho Học sinh (36 Slide + 5 Mô phỏng động):** [`https://khenggg.github.io/toan11-hk1-slides/`](https://khenggg.github.io/toan11-hk1-slides/)
+- **Phòng Luyện Nhớ 30 Công Thức (Flashcard · Điền mảnh · Tự dò):** [`https://khenggg.github.io/toan11-hk1-slides/formulas.html`](https://khenggg.github.io/toan11-hk1-slides/formulas.html)
 - **Bản Kịch bản lời giảng cầm tay cho Giáo viên (khớp 1-to-1):** [`https://khenggg.github.io/toan11-hk1-slides/script.html`](https://khenggg.github.io/toan11-hk1-slides/script.html)
 
-## Triết lý sư phạm: 16 Micro-Module xen kẽ 1-1 (`I Do → We Do → You Do`)
+## Triết lý sư phạm: 16 Micro-Module xen kẽ 1-1 (`I Do → Bước 0 → We Do → You Do`)
 
 Thay vì nhồi nhét hàng chục slide lý thuyết liền mạch khiến người mới quá tải, bộ bài giảng chia nhỏ toàn bộ 5 chuyên đề thành **16 bài siêu nhỏ** xen kẽ 1-1 (**18 slide Giảng bài `I Do`** + **18 slide Thực hành `We Do → You Do`**):
 
-1. **Slide lẻ (`I Do · Học 1 ý`):** Trực giác đời thường (bánh xe đồng hồ, bậc cầu thang, video viral, 2 trang vở, chia bánh cho 1 tỷ người, vẽ không nhấc bút) + đúng 1 công thức cốt lõi + hình vẽ SVG rõ nét + hộp *Vắc-xin tránh lỗi sai hay gặp*.
-2. **Slide chẵn (`We Do → You Do · Làm ngay`):** 1 ví dụ dẫn dắt bấm mở từng bước (có giải thích *"Vì sao làm vậy?"*) + bài tập tương tác chấm điểm ngay tại chỗ với lời giải ấm áp, dễ hiểu.
+1. **Slide lẻ (`I Do · Học 1 ý`):** Trực giác đời thường + 5 mô phỏng tương tác 60fps (Đường tròn $\cos/\sin/\tan/\cot$, Vẽ sóng $\sin/\cos$, Bóng nảy hội tụ $36\text{ m}$, Dựng Mốt $M_o$, Liên tục vs Gián đoạn) + đúng 1 công thức cốt lõi + hộp *Vắc-xin tránh lỗi sai*.
+2. **Slide chẵn (`We Do → You Do · Làm ngay`):** Bắt đầu ngay bằng thẻ **🧠 Bước 0 · Khóa công thức vừa học** (điền mảnh siêu tốc theo đúng bài lý thuyết ngay trước đó!) → 1 ví dụ dẫn dắt bấm mở từng bước → bài tập áp dụng chấm điểm ngay tại chỗ.
 
-## Hệ thống Thực hành Tự động (35 câu chấm điểm + 2 bài Tự luận chuẩn biểu điểm)
+## Hệ thống Thực hành Tự động (51 câu tự chấm + Phòng 30 Công thức)
 
-- **20 câu Trắc nghiệm 4 lựa chọn:** Đảo đều đáp án đúng **A / B / C / D (5 / 5 / 5 / 5)**, độ dài 4 phương án cân bằng, chấm ngay khi chạm kèm giải thích rõ ràng.
+- **16 câu Khóa công thức nội tuyến (Bước 0)** đặt ngay đầu mỗi bài thực hành (đảo đều A/B/C/D = `4/4/4/4`).
+- **20 câu Trắc nghiệm áp dụng 4 lựa chọn** (đảo đều A/B/C/D = `5/5/5/5` → tổng 36 MCQ cân bằng tuyệt đối `9/9/9/9`).
 - **4 câu Đúng / Sai 4 ý chuẩn Bộ GD (16 mệnh đề):** Chấm điểm chuẩn thang `0,10 · 0,25 · 0,50 · 1,00đ` kèm giải thích từng ý.
 - **11 câu Trả lời ngắn điền số:** Input `16px` chống auto-zoom trên iOS Safari, tự nhận cả dấu phẩy `,`, dấu chấm `.` và phân số `a/b`.
-- **Tự luận chuẩn biểu điểm & Checklist 6 việc:** Nút *Gợi ý nhanh* + mở từng bước + Bảng Tổng Kết Điểm tự động lưu qua `localStorage`.
+- **Phòng Luyện Nhớ 30 Công Thức (`formulas.html`):** Lọc theo 5 chuyên đề (`?ch=1..5`), 3 chế độ chủ động (**🃏 Lật thẻ lặp lại thẻ chưa nhớ** · **🧩 Điền mảnh tốc độ tính chuỗi 🔥** · **📋 Tự dò che công thức**).
 
 ## Chế độ Kịch bản cầm tay cho Giáo viên (`script.html`)
 
@@ -33,16 +35,21 @@ Thay vì nhồi nhét hàng chục slide lý thuyết liền mạch khiến ngư
 
 ```text
 toan11-hk1-slides/
-├── index.html                        # Bản chiếu & tự học cho Học sinh (36 slide)
+├── index.html                        # Bản chiếu & tự học cho Học sinh (36 slide · 51 câu tự chấm)
+├── formulas.html                     # Phòng Luyện Nhớ 30 Công Thức (Lật thẻ · Điền mảnh · Tự dò)
 ├── script.html                       # Bản Kịch bản lời giảng cầm tay cho Giáo viên (36 slide)
 ├── manifest.json                     # Cấu hình PWA (Add to Home Screen trên iPhone 14)
 ├── .nojekyll                         # Giữ nguyên file tĩnh trên GitHub Pages
 ├── css/
 │   ├── styles.css                    # Hệ thống UI chuẩn iPhone 14 (390×844, Sáng/Tối, 0% cắt góc)
+│   ├── formulas.css                  # Style Phòng Luyện Nhớ 30 Công Thức (Flashcard, Cloze, Tự dò)
 │   └── script.css                    # Style bổ trợ cho chế độ Kịch bản Giáo viên (A-/A+, Timer, 5 thẻ)
 ├── js/
-│   ├── slides-data.js                # Dữ liệu 36 slide (18 I Do + 18 Thực hành · 35 câu chấm tự động)
+│   ├── slides-data.js                # 36 slide (18 I Do + 18 Thực hành · 16 Bước 0 + 35 câu luyện)
+│   ├── animations.js                 # 5 Mô phỏng động 60fps SVG (cos/sin/tan/cot, sóng, bóng nảy, Mốt, liên tục)
 │   ├── app.js                        # Engine bản chiếu Học sinh, chấm điểm tự động & lưu tiến độ
+│   ├── formulas-data.js              # 30 công thức cốt lõi 5 chuyên đề (Flashcard + Cloze + Mẹo nhớ)
+│   ├── formulas-app.js               # Engine 3 chế độ luyện nhớ công thức & lọc ?ch=1..5
 │   ├── script-data.js                # Dữ liệu kịch bản lời giảng 36/36 slide đồng bộ 1-to-1
 │   └── script-app.js                 # Engine Kịch bản Giáo viên (A-/A+, Stopwatch, đồng bộ #slide-N)
 ├── docs/

@@ -1,0 +1,491 @@
+/* ==========================================================================
+   Toán 11 GDPT 2018 — Formula Active Recall Studio (formulas.html)
+   Built on top of css/styles.css · iPhone 14 First (390x844px)
+   Strict motion rules: explicit properties only, gated :hover, reduced-motion
+   ========================================================================== */
+
+/* Chapter Filter Rail (smooth horizontal scroll inside 390px, zero page overflow) */
+.ch-filter-rail {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.ch-filter-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.ch-pill {
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+.ch-pill.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .ch-pill.is-active {
+  color: #0B1120;
+}
+
+/* 3 Mode Tabs (Flashcard / Cloze / Cheat Sheet) */
+.mode-tabs {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 7px 14px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+}
+
+.mode-tab {
+  min-height: 38px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.mode-tab.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Top header back link */
+.header-back-link {
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: border-color 140ms var(--ease-out), color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+
+/* Mode 1: Flashcard Active Recall */
+.fc-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fc-progress-pill {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+.fc-actions-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.fc-mini-btn {
+  min-height: 30px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+  font-size: 11.5px;
+  font-weight: 700;
+  transition: border-color 140ms var(--ease-out), color 140ms var(--ease-out);
+}
+
+.fc-card {
+  width: 100%;
+  min-height: 256px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--accent-border);
+  border-top: 4px solid var(--accent);
+  border-radius: 16px;
+  padding: 16px 14px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  transition: transform 200ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+
+.fc-card.is-flipped {
+  border-top-color: var(--ok-border);
+  border-color: var(--ok-border);
+}
+
+.fc-card:active {
+  transform: scale(0.985);
+}
+
+.fc-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fc-side-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent-border);
+}
+
+.fc-card.is-flipped .fc-side-tag {
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  border-color: var(--ok-border);
+}
+
+.fc-card-num {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.fc-front-title {
+  margin: 0;
+  font-size: 17.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--ink-primary);
+}
+
+.fc-front-prompt {
+  font-size: 14px;
+  line-height: 1.56;
+  color: var(--ink-secondary);
+}
+
+.fc-tap-hint {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  text-align: center;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.fc-back-formula {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 10px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fc-back-tip {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ok-ink);
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.fc-back-tip strong,
+.fc-back-tip .katex {
+  color: inherit;
+}
+
+.fc-rate-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.fc-rate-btn {
+  min-height: 46px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 800;
+  border: 1.5px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background-color 150ms var(--ease-out), transform 120ms var(--ease-out);
+}
+
+.fc-rate-btn:active {
+  transform: scale(0.97);
+}
+
+.fc-rate-btn.again {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-ink);
+}
+
+.fc-rate-btn.know {
+  background: var(--ok-border);
+  border-color: var(--ok-border);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .fc-rate-btn.know {
+  color: #0B1120;
+}
+
+.fc-done-card {
+  background: var(--ok-bg);
+  border: 1.5px solid var(--ok-border);
+  border-radius: 16px;
+  padding: 18px 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--ok-ink);
+}
+
+.fc-done-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* Mode 2: Cloze Speed Drill */
+.cloze-stats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cloze-stat-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.streak-pill {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--warn-ink);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+.cloze-next-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Mode 3: Cheat Sheet with Self-Test Blur Toggle */
+.cheat-toggle-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--accent-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.cheat-toggle-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cheat-switch {
+  min-height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+.cheat-switch.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .cheat-switch.is-on {
+  color: #0B1120;
+}
+
+.cheat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cheat-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--accent);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cheat-item-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cheat-item-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.cheat-slide-link {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cheat-formula-wrap {
+  position: relative;
+  border-radius: 9px;
+  background: var(--bg-subtle);
+  padding: 6px 8px;
+  overflow-x: auto;
+  cursor: pointer;
+}
+
+.cheat-formula-inner {
+  transition: filter 200ms var(--ease-out), opacity 200ms var(--ease-out);
+}
+
+.cheat-formula-wrap.is-masked .cheat-formula-inner {
+  filter: blur(7px);
+  opacity: 0.25;
+  user-select: none;
+}
+
+.cheat-mask-badge {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent-ink);
+  background: rgba(239, 246, 255, 0.45);
+  border-radius: 9px;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .cheat-mask-badge {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.cheat-formula-wrap.is-masked .cheat-mask-badge {
+  display: flex;
+}
+
+.cheat-tip {
+  font-size: 12.2px;
+  line-height: 1.46;
+  color: var(--ink-muted);
+}
+
+/* Hover strictly gated for desktop pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  .ch-pill:hover:not(.is-active),
+  .mode-tab:hover:not(.is-active),
+  .fc-mini-btn:hover,
+  .header-back-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-card,
+  .cheat-formula-inner,
+  .ch-pill,
+  .mode-tab {
+    transition-duration: 0.01ms !important;
+  }
+}

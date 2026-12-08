@@ -1,0 +1,26 @@
+{
+  "name": "Ôn Thi Toán 11 — Cuối Học Kỳ 1 (GDPT 2018)",
+  "short_name": "Toán 11 HK1",
+  "description": "36 slide học lý thuyết và thực hành bài tập tương tác Toán 11 Học kỳ 1 chuẩn GDPT 2018, tối ưu cho iPhone 14.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8FAFC",
+  "theme_color": "#1D4ED8",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%231D4ED8'/%3E%3Ctext x='96' y='124' font-family='sans-serif' font-size='84' font-weight='800' fill='%23FFFFFF' text-anchor='middle'%3E11%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%231D4ED8'/%3E%3Ctext x='256' y='328' font-family='sans-serif' font-size='224' font-weight='800' fill='%23FFFFFF' text-anchor='middle'%3E11%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

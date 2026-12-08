@@ -597,12 +597,12 @@
           String.raw`Đổi góc $120^\circ$ sang đơn vị radian.`,
           [
             {
-              title: 'Nhân số đo độ với $\dfrac{\pi}{180}$',
+              title: String.raw`Nhân số đo độ với $\dfrac{\pi}{180}$`,
               math: String.raw`$$120^\circ = 120 \cdot \frac{\pi}{180}\text{ (rad)}$$`,
               why: String.raw`Vì $180^\circ = \pi$ rad nên cứ mỗi $1^\circ$ ứng với $\dfrac{\pi}{180}$ rad.`
             },
             {
-              title: 'Rút gọn phân số $\dfrac{120}{180}$',
+              title: String.raw`Rút gọn phân số $\dfrac{120}{180}$`,
               math: String.raw`$$\frac{120}{180}\pi = \frac{2\pi}{3}\text{ (rad)}$$`,
               why: String.raw`Chia cả tử và mẫu cho $60$ là ra ngay kết quả gọn đẹp!`
             }
@@ -642,25 +642,25 @@
       kind: 'theory',
       group: 'Chặng 1 · Lượng giác',
       badge: 'I Do · Học 1 ý',
-      shortChapter: '1.2 Đường tròn lượng giác',
-      tocTitle: 'Bài 1.2: Đọc sin, cos bằng mắt trên Đường tròn',
+      shortChapter: '1.2 Nguyên lý cos, sin, tan, cot',
+      tocTitle: 'Bài 1.2: Vì sao cos ngang, sin đứng, tan & cot ở tiếp tuyến?',
       html: String.raw`
         <div>
-          <div class="slide-kicker">Chặng 1 · Bài 1.2 · I Do</div>
-          <h2 class="slide-title">Chỉ nhớ 1 câu: Ngang là $\cos$, Đứng là $\sin$!</h2>
+          <div class="slide-kicker">Chặng 1 · Bài 1.2 · I Do · Mô phỏng trực quan</div>
+          <h2 class="slide-title">Vì sao $\cos$ nằm ngang, $\sin$ đứng, $\tan$ & $\cot$ ở tiếp tuyến?</h2>
         </div>
 
-        ${SVG_UNIT_CIRCLE}
+        <div class="anim-lab" data-anim="trig-lab"></div>
 
         <div class="formula-card compact">
           <div class="formula-label">Hệ thức gốc dùng suốt chương Lượng giác</div>
           $$\sin^2\alpha + \cos^2\alpha = 1$$
-          <div class="formula-note">Biết $\sin\alpha \Rightarrow \cos\alpha = \pm\sqrt{1 - \sin^2\alpha}$. Chọn dấu $+$ hay $-$ bằng cách nhìn vị trí điểm trên đường tròn!</div>
+          <div class="formula-note">Biết $\sin\alpha \Rightarrow \cos\alpha = \pm\sqrt{1 - \sin^2\alpha}$. Chọn dấu $+$ hay $-$ bằng cách nhìn vị trí điểm $M$ trên đường tròn!</div>
         </div>
 
         <div class="trap-box">
           <div class="callout-head">⚠️ Vắc-xin dấu cộng / trừ</div>
-          Khi $\alpha$ thuộc góc phần tư II ($\frac{\pi}{2} < \alpha < \pi$), điểm nằm <strong>bên trái</strong> (nên $\cos\alpha < 0$) và <strong>phía trên</strong> (nên $\sin\alpha > 0$). Đừng bao giờ quên xét dấu khi khai căn!
+          Khi $\alpha$ thuộc góc phần tư II ($\frac{\pi}{2} < \alpha < \pi$), điểm $M$ nằm <strong>bên trái</strong> ($\cos\alpha < 0$) và <strong>phía trên</strong> ($\sin\alpha > 0$). Thử bấm nút <strong>135°</strong> ở trên để thấy ngay!
         </div>
       `
     },
@@ -685,7 +685,7 @@
           String.raw`Cho $\cos\alpha = \dfrac{3}{5}$ và $0 < \alpha < \dfrac{\pi}{2}$. Tính $\sin\alpha$.`,
           [
             {
-              title: 'Tính $\sin^2\alpha$ từ hệ thức gốc',
+              title: String.raw`Tính $\sin^2\alpha$ từ hệ thức gốc`,
               math: String.raw`$$\sin^2\alpha = 1 - \cos^2\alpha = 1 - \left(\frac{3}{5}\right)^2 = \frac{16}{25}$$`,
               why: String.raw`Ta luôn có $\sin^2\alpha + \cos^2\alpha = 1$ với mọi góc $\alpha$.`
             },
@@ -803,7 +803,7 @@
           String.raw`Biết $\cos a = \dfrac{1}{2}$, tính $\cos 2a$.`,
           [
             {
-              title: 'Chọn đúng công thức chỉ chứa $\cos a$',
+              title: String.raw`Chọn đúng công thức chỉ chứa $\cos a$`,
               math: String.raw`$$\cos 2a = 2\cos^2 a - 1$$`,
               why: String.raw`Đề chỉ cho $\cos a$ nên chọn công thức này khỏi cần tìm thêm $\sin a$!`
             },
@@ -877,7 +877,7 @@
           <h2 class="slide-title">Chu kì $T = \dfrac{2\pi}{|a|}$ & 2 khuôn giải PT cơ bản</h2>
         </div>
 
-        ${SVG_SIN_COS_WAVE}
+        <div class="anim-lab" data-anim="wave-lab"></div>
 
         <div class="formula-card compact">
           <div class="formula-label">Chu kì & Nghiệm phương trình cơ bản ($k \in \mathbb{Z}$)</div>
@@ -914,17 +914,17 @@
           String.raw`Giải phương trình $\sin\!\left(2x - \dfrac{\pi}{6}\right) = \dfrac{1}{2}$.`,
           [
             {
-              title: 'Đưa vế phải $\dfrac{1}{2}$ về dạng $\sin\alpha$',
+              title: String.raw`Đưa vế phải $\dfrac{1}{2}$ về dạng $\sin\alpha$`,
               math: String.raw`$$\sin\!\left(2x - \frac{\pi}{6}\right) = \sin\frac{\pi}{6}$$`,
               why: String.raw`Vì $\sin 30^\circ = \sin\frac{\pi}{6} = \frac{1}{2}$ (giữ thống nhất đơn vị radian).`
             },
             {
-              title: 'Tách 2 họ nghiệm của $\sin u = \sin\alpha$',
+              title: String.raw`Tách 2 họ nghiệm của $\sin u = \sin\alpha$`,
               math: String.raw`$$\left[\begin{aligned}2x - \frac{\pi}{6} &= \frac{\pi}{6} + k2\pi \\ 2x - \frac{\pi}{6} &= \pi - \frac{\pi}{6} + k2\pi\end{aligned}\right. \quad (k\in\mathbb{Z})$$`,
               why: String.raw`Phương trình $\sin$ luôn có 2 họ: giữ nguyên $\alpha$ và lấy bù $\pi - \alpha$.`
             },
             {
-              title: 'Chuyển vế và chia 2 (chia cả đuôi $k2\pi$!)',
+              title: String.raw`Chuyển vế và chia 2 (chia cả đuôi $k2\pi$!)`,
               math: String.raw`$$\left[\begin{aligned}x &= \frac{\pi}{6} + k\pi \\ x &= \frac{\pi}{2} + k\pi\end{aligned}\right. \quad (k\in\mathbb{Z})$$`,
               why: String.raw`Nhớ chia $2$ cho cả $k2\pi$ thành $k\pi$ — đây là chỗ học sinh hay quên nhất!`
             }
@@ -1170,6 +1170,8 @@
           Video viral <strong>nhân đôi</strong> lượt xem mỗi giờ ($\times 2$) hay gửi ngân hàng <strong>lãi kép</strong> $T_n = A(1+r)^n$ đều là Cấp số nhân. Còn khi quả bóng nảy <strong>nhỏ dần</strong> ($|q| < 1$), tổng quãng đường vô hạn lần nảy hội tụ về một số hữu hạn!
         </div>
 
+        <div class="anim-lab" data-anim="bounce-lab"></div>
+
         <div class="formula-card">
           <div class="formula-label">3 công thức cốt lõi của Cấp số nhân</div>
           $$u_n = u_1 \cdot q^{n-1} \qquad\Big|\qquad S_n = u_1 \cdot \frac{1 - q^n}{1 - q}\ (q\ne 1)$$
@@ -1210,7 +1212,7 @@
               why: String.raw`Mỗi cụm "36" lùi sang phải 2 chữ số, tức là nhân thêm công bội $q = \dfrac{1}{100}$ ($|q| < 1$).`
             },
             {
-              title: 'Áp dụng $S = \dfrac{u_1}{1 - q}$ và rút gọn',
+              title: String.raw`Áp dụng $S = \dfrac{u_1}{1 - q}$ và rút gọn`,
               math: String.raw`$$S = \frac{36/100}{1 - 1/100} = \frac{36}{99} = \frac{4}{11}$$`,
               why: String.raw`Chia tử và mẫu cho $9$ là ra ngay phân số tối giản $\dfrac{4}{11}$!`
             }
@@ -1365,7 +1367,7 @@
           <h2 class="slide-title">Cột nào cao nhất thì Mốt ($M_o$) nằm ngay trong cột đó!</h2>
         </div>
 
-        ${SVG_HISTOGRAM_MODE}
+        <div class="anim-lab" data-anim="mode-lab"></div>
 
         <div class="formula-card">
           <div class="formula-label">1 công thức siêu gọn cho Mốt $M_o$</div>
@@ -1508,7 +1510,7 @@
           String.raw`Lớp 11A ($40$ HS) có điểm: $[4;6)$: $9$ HS; $[6;8)$: $16$ HS; $[8;10)$: $15$ HS. Tính trung vị $M_e$.`,
           [
             {
-              title: 'Tìm mốc $k = \dfrac{n}{2}$ và cộng dồn tần số',
+              title: String.raw`Tìm mốc $k = \dfrac{n}{2}$ và cộng dồn tần số`,
               math: String.raw`$k = \dfrac{40}{2} = 20$. Cộng dồn: $9 \to 9 + 16 = 25 \ge 20 \Rightarrow$ nhóm $[6; 8)$.`,
               why: String.raw`Nhóm $[6; 8)$ là nhóm đầu tiên vượt qua vị trí thứ $20$, nên $u_p = 6,\ C = 9,\ n_p = 16,\ h = 2$.`
             },
@@ -1760,17 +1762,17 @@
           String.raw`Cho hình chóp $S.ABCD$ đáy là hình bình hành tâm $O$. Gọi $M, N$ lần lượt là trung điểm $SA, SD$. Chứng minh $(OMN) \parallel (SBC)$.`,
           [
             {
-              title: 'Chứng minh đường thứ nhất $MN \parallel (SBC)$',
+              title: String.raw`Chứng minh đường thứ nhất $MN \parallel (SBC)$`,
               math: String.raw`$MN$ là đường trung bình $\triangle SAD \Rightarrow MN \parallel AD$. Mà $AD \parallel BC \Rightarrow MN \parallel BC$.<br>Vì $MN \not\subset (SBC)$ và $BC \subset (SBC)$ nên $MN \parallel (SBC)$.`,
               why: String.raw`Ghi trọn vẹn đủ 3 dòng để không mất $0{,}25$ điểm đáng tiếc!`
             },
             {
-              title: 'Chứng minh đường thứ hai $OM \parallel (SBC)$',
+              title: String.raw`Chứng minh đường thứ hai $OM \parallel (SBC)$`,
               math: String.raw`$O, M$ là trung điểm $AC, SA \Rightarrow OM$ là đường trung bình $\triangle SAC \Rightarrow OM \parallel SC$.<br>Vì $OM \not\subset (SBC)$ và $SC \subset (SBC)$ nên $OM \parallel (SBC)$.`,
               why: String.raw`Chọn $OM$ vì nó cắt $MN$ ngay tại điểm $M$.`
             },
             {
-              title: 'Chốt $(OMN) \parallel (SBC)$',
+              title: String.raw`Chốt $(OMN) \parallel (SBC)$`,
               math: String.raw`Trong $(OMN)$ có $MN \cap OM = M$, cùng song song $(SBC) \implies (OMN) \parallel (SBC)$.`,
               why: String.raw`Luôn nhấn rõ 2 đường <strong>cắt nhau tại $M$</strong> ở dòng kết luận!`
             }
@@ -1936,7 +1938,7 @@
               why: String.raw`Đưa tất cả phần phụ về dạng $\frac{c}{n^k}$ để chúng tự triệt tiêu về $0$.`
             },
             {
-              title: 'Thay các số hạng $\to 0$',
+              title: String.raw`Thay các số hạng $\to 0$`,
               math: String.raw`$$A = \frac{3 - 0}{2 + 0} = \frac{3}{2}$$`,
               why: String.raw`Mẹo nhẩm: bậc tử = bậc mẫu = $2 \Rightarrow$ lấy ngay tỉ số hệ số đầu $\dfrac{3}{2}$!`
             }
@@ -2027,7 +2029,7 @@
           String.raw`Tính giới hạn $I = \lim\limits_{x \to 2}\dfrac{\sqrt{x + 2} - 2}{x - 2}$.`,
           [
             {
-              title: 'Nhận dạng $\dfrac{0}{0}$ và nhân liên hợp tử',
+              title: String.raw`Nhận dạng $\dfrac{0}{0}$ và nhân liên hợp tử`,
               math: String.raw`$$I = \lim_{x \to 2}\frac{(x + 2) - 4}{(x - 2)\left(\sqrt{x + 2} + 2\right)}$$`,
               why: String.raw`Thay $x=2$ thấy $\frac{0}{0}$ có căn nên nhân cả tử & mẫu với $(\sqrt{x+2} + 2)$.`
             },
@@ -2094,6 +2096,8 @@
           <strong>2) Định lí Giá trị trung gian:</strong> Đi liền mạch từ bờ âm ($f(a)<0$) sang bờ dương ($f(b)>0$) thì <strong>bắt buộc phải cắt cầu $y=0$</strong> ít nhất $1$ lần!
         </div>
 
+        <div class="anim-lab" data-anim="limit-lab"></div>
+
         <div class="formula-card">
           <div class="formula-label">Điều kiện liên tục tại $x_0$ & Chứng minh có nghiệm</div>
           $$\lim_{x \to x_0} f(x) = f(x_0)$$
@@ -2145,7 +2149,7 @@
               why: String.raw`Bước dễ nhất — ăn chắc $0{,}25$ điểm mở màn.`
             },
             {
-              title: 'Tính giới hạn $\lim\limits_{x \to 1} f(x)$',
+              title: String.raw`Tính giới hạn $\lim\limits_{x \to 1} f(x)$`,
               math: String.raw`$$\lim_{x\to 1} f(x) = \lim_{x\to 1}\frac{(x-1)(x+1)}{x-1} = \lim_{x\to 1}(x+1) = 2$$`,
               why: String.raw`Khử nhân tử chung $(x - 1)$ trước khi thay $x = 1$.`
             },

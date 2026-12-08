@@ -685,6 +685,11 @@
     prevBtn.disabled = safeIdx === 0;
     nextBtn.disabled = safeIdx === slides.length - 1;
 
+    /* Unmount previous slide animations (cancel rAF / timers cleanly) */
+    if (window.SlideAnimations && typeof window.SlideAnimations.unmount === 'function') {
+      window.SlideAnimations.unmount();
+    }
+
     /* Replace content with smooth animation */
     slideContent.style.animation = 'none';
     slideContent.innerHTML = slide.html;
@@ -696,6 +701,11 @@
 
     /* Render KaTeX formulas */
     renderMath(slideContent);
+
+    /* Mount interactive SVG simulations if present on this slide */
+    if (window.SlideAnimations && typeof window.SlideAnimations.mount === 'function') {
+      window.SlideAnimations.mount(slideContent);
+    }
 
     /* Hydrate interactive widgets */
     hydratePracticeWidgets();
@@ -939,7 +949,7 @@
 
   function isInsideProtectedTouchZone(target) {
     if (!target) return false;
-    if (target.closest && target.closest('input, textarea, select')) return true;
+    if (target.closest && target.closest('.anim-lab, input, textarea, select')) return true;
 
     let el = target;
     while (el && el !== slideStage) {

@@ -74,16 +74,16 @@
     /* ===================== SLIDE 5 · BÀI 1.2 (I DO) ===================== */
     {
       id: 5,
-      duration: '2,5 phút',
+      duration: '3,5 phút',
       phase: 'I Do · Giảng trực giác',
-      goal: String.raw`Học sinh nhìn đường tròn lượng giác xác định ngay dấu của sin, cos và thuộc hệ thức sin²α + cos²α = 1.`,
+      goal: String.raw`Học sinh hiểu bản chất hình học VÌ SAO cos nằm ngang, sin thẳng đứng, tan ở tiếp tuyến x=1, cot ở tiếp tuyến y=1, và thuộc hệ thức sin²α + cos²α = 1.`,
       say: [
-        String.raw`Không cần học thuộc bảng dấu 16 ô đâu cả lớp! Nhìn lên hình đường tròn lượng giác này, bạn chỉ cần nhớ duy nhất 1 câu thần chú: <strong>"Ngang là cos, Đứng là sin"</strong>. Chấm bất kì điểm nào trên vòng tròn: nằm bên phải trục đứng thì $\cos > 0$, bên trái thì $\cos < 0$; nằm phía trên trục ngang thì $\sin > 0$, phía dưới thì $\sin < 0$.`,
-        String.raw`Nhờ định lí Pythagoras trong tam giác vuông có cạnh huyền $R = 1$, ta có công thức "xương sống" của cả chương: $\sin^2\alpha + \cos^2\alpha = 1$. Khi biết $\sin$ muốn tìm $\cos$, ta lấy căn bậc hai của $1 - \sin^2\alpha$.`,
-        String.raw`<strong>Tiêm vắc-xin lỗi sai:</strong> Khai căn luôn ra <strong>hai dấu $\pm$</strong>! Rất nhiều bạn quên dấu trừ khi góc nằm ở phần tư II ($\frac{\pi}{2} < \alpha < \pi$ — nằm bên trái nên $\cos\alpha$ phải âm!). Sang Slide 6 mình thử mắt nhìn dấu ngay nhé!`
+        String.raw`Thay vì ép cả lớp học vẹt "ngang là cos, đứng là sin", hôm nay mình xem tận mắt <strong>VÌ SAO lại thế</strong> trên mô phỏng ngay trên màn hình! Trên đường tròn bán kính <strong>$OM = 1$</strong>, xét tam giác vuông $OMH$ vuông tại $H$: theo tỉ số lượng giác lớp 9, $\cos\alpha = \dfrac{\text{Kề}}{\text{Huyền}} = \dfrac{OH}{1} = OH$ — đó là lí do <strong>$\cos$ chính là đoạn nằm NGANG</strong>! Tương tự, $\sin\alpha = \dfrac{\text{Đối}}{\text{Huyền}} = \dfrac{MH}{1} = MH$ — nên <strong>$\sin$ chính là chiều cao thẳng ĐỨNG</strong>!`,
+        String.raw`Còn $\tan$ và $\cot$ ở đâu? Bấm nút <strong>tan (x=1)</strong> nhé: dựng tiếp tuyến đứng tại $A(1;0)$, xét tam giác vuông $OAT$ có cạnh kề $OA = 1 \Rightarrow \tan\alpha = \dfrac{AT}{1} = AT$! Bấm tiếp <strong>cot (y=1)</strong>: tiếp tuyến ngang tại $B(0;1)$ cho $\cot\alpha = \dfrac{BS}{1} = BS$!`,
+        String.raw`<strong>Tiêm vắc-xin 2 điểm mù:</strong> Thử bấm góc <strong>90°</strong>: tia $OM$ dựng đứng <strong>song song với trục tan ($x=1$)</strong> không bao giờ cắt được → nên $\tan 90^\circ$ <strong>không xác định</strong>! Và bấm góc <strong>135°</strong> (góc phần tư II): điểm $M$ nằm bên trái nên $\cos < 0$, phía trên nên $\sin > 0$. Giờ sang Slide 6 thực hành ngay!`
       ],
-      action: String.raw`Chỉ trực tiếp trên SVG Đường tròn lượng giác: di tay ngang nói "cos", di tay dọc nói "sin", khoanh vùng góc phần tư II (−, +).`,
-      cfu: String.raw`Chỉ tay lên góc phần tư II (góc trên bên trái): đứng ở đây thì sang trái hay sang phải? Lên trên hay xuống dưới? Vậy $\cos$ và $\sin$ mang dấu gì? (Đáp án: Trái ⇒ $\cos < 0$; Trên ⇒ $\sin > 0$.)`,
+      action: String.raw`Bấm lần lượt 4 nút Focus trên mô phỏng Slide 5: "cos (ngang)" → "sin (đứng)" → "tan (x=1)" → "cot (y=1)" để lớp thấy từng tam giác vuông sáng lên. Sau đó bấm nút góc "90°" cho lớp thấy dòng cảnh báo OM ∥ trục tan, rồi bấm "135°" và bấm "▶ Quay" 1 vòng nhẹ.`,
+      cfu: String.raw`Hỏi nhanh cả lớp sau khi xem mô phỏng: Tại góc $0^\circ$ và $180^\circ$, tia $OM$ nằm ngang song song với tiếp tuyến nào — vì thế hàm nào bị "không xác định"? (Đáp án: Song song tiếp tuyến ngang $y = 1$ ⇒ $\cot 0^\circ$ và $\cot 180^\circ$ không xác định!)`,
       answerKey: null
     },
 
@@ -144,16 +144,16 @@
     /* ===================== SLIDE 9 · BÀI 1.4 (I DO) ===================== */
     {
       id: 9,
-      duration: '2,5 phút',
+      duration: '3 phút',
       phase: 'I Do · Giảng trực giác',
-      goal: String.raw`Học sinh hiểu trực giác đồ thị sóng sin/cos, tính được chu kì T = 2π/|a| và nắm 2 khuôn nghiệm phương trình sin, cos cơ bản.`,
+      goal: String.raw`Học sinh thấy trực tiếp đường tròn quay vẽ ra sóng sin/cos (chu kì 2π), tính được T = 2π/|a| và nắm 2 khuôn nghiệm phương trình cơ bản.`,
       say: [
-        String.raw`Nhìn đồ thị hình sóng của $\sin x$ và $\cos x$ trên màn hình: con sóng cứ nhấp nhô trong khung cao nhất là $1$, thấp nhất là $-1$, và sau đúng một đoạn $2\pi$ nó lại lặp y hệt như cũ. Nếu trong ngoặc có $ax$, sóng bị "nén nhanh" gấp $|a|$ lần nên chu kì rút ngắn lại thành $T = \dfrac{2\pi}{|a|}$.`,
+        String.raw`Cả lớp nhìn lên mô phỏng bên trên: điểm $M$ đang quay đều trên vòng tròn bên trái, còn độ cao của $M$ gióng thẳng sang phải đang <strong>vẽ trực tiếp ra con sóng $y = \sin x$</strong>! Quay hết đúng 1 vòng $360^\circ = 2\pi$ thì sóng hoàn thành trọn 1 nhịp lặp — đó chính là <strong>chu kì $T = 2\pi$</strong>. Nếu trong ngoặc có $ax$, vòng tròn quay nhanh gấp $|a|$ lần nên chu kì rút gọn thành $T = \dfrac{2\pi}{|a|}$.`,
         String.raw`Khi giải phương trình $\sin u = \sin\alpha$, nhớ <strong>sin có 2 họ nghiệm</strong>: $u = \alpha + k2\pi$ và góc bù $u = \pi - \alpha + k2\pi$. Còn <strong>$\cos$ gọn hơn</strong>: $u = \pm\alpha + k2\pi$ (vì cos đối!).`,
-        String.raw`<strong>Tiêm vắc-xin 2 bẫy mất sạch điểm:</strong> Thứ nhất, thấy $\sin x = 2$ hay $\cos x = -1{,}5$ (vượt ngoài $[-1; 1]$) thì kết luận <strong>vô nghiệm</strong> ngay! Thứ hai, tuyệt đối không viết lẫn độ và radian như $30^\circ + k2\pi$ — đã dùng độ thì đuôi là $k360^\circ$, đã dùng $\pi$ thì cả bài dùng radian!`
+        String.raw`<strong>Tiêm vắc-xin 2 bẫy mất sạch điểm:</strong> Thứ nhất, nhìn con sóng không bao giờ vọt khỏi khung $[-1; 1]$ ⇒ thấy $\sin x = 2$ là <strong>vô nghiệm</strong> ngay! Thứ hai, tuyệt đối không viết lẫn độ và radian như $30^\circ + k2\pi$!`
       ],
-      action: String.raw`Chỉ vào đường đứt nét y = 1 và y = −1 trên SVG sóng, chỉ thanh đo 1 chu kì T = 2π, rồi nhấn mạnh hộp đỏ cảnh báo cuối slide.`,
-      cfu: String.raw`Nếu đề hỏi phương trình $\sin x = \sqrt{2}$ có bao nhiêu nghiệm, các bạn trả lời ngay trong 3 giây là bao nhiêu? (Đáp án: 0 nghiệm / Vô nghiệm, vì $\sqrt{2} \approx 1{,}41 > 1$!)`,
+      action: String.raw`Để mô phỏng chạy vài giây ở chế độ "y = sin x", rồi bấm nút "Cả 2 sóng" để học sinh thấy sóng cos x chính là sóng sin x lệch pha 90°. Có thể bấm "⏸ Dừng" rồi kéo thanh trượt tới 90° (đỉnh +1) và 270° (đáy −1).`,
+      cfu: String.raw`Nhìn biên độ trên/dưới của con sóng: nếu đề hỏi phương trình $\sin x = \sqrt{2}$ có bao nhiêu nghiệm, các bạn trả lời ngay trong 3 giây là bao nhiêu? (Đáp án: 0 nghiệm / Vô nghiệm, vì $\sqrt{2} \approx 1{,}41 > 1$!)`,
       answerKey: null
     },
 
@@ -249,15 +249,15 @@
     /* ===================== SLIDE 15 · BÀI 2.3 (I DO) ===================== */
     {
       id: 15,
-      duration: '2,5 phút',
+      duration: '3 phút',
       phase: 'I Do · Giảng trực giác',
-      goal: String.raw`Học sinh phân biệt được CSN (nhân ×q) với CSC (cộng +d), nhớ công thức lãi kép và điều kiện |q| < 1 của tổng lùi vô hạn.`,
+      goal: String.raw`Học sinh phân biệt CSN (×q) với CSC (+d), tận mắt thấy quả bóng nảy vô hạn nhưng tổng quãng đường hội tụ về đúng 36 m, và nhớ điều kiện |q| < 1.`,
       say: [
         String.raw`Nếu Cấp số cộng là cộng đều $+d$, thì <strong>Cấp số nhân</strong> là <strong>nhân lặp lại cùng một số $q$</strong> (công bội). Đời thường gặp hoài: một video viral cứ sau mỗi giờ lại nhân đôi lượt xem ($\times 2$), hay gửi tiết kiệm lãi kép sau $n$ năm tiền thành $T_n = A(1+r)^n$.`,
-        String.raw`Điều cực kì thú vị nằm ở công thức thứ 3: khi $|q| < 1$ (tức là các số hạng cứ nhỏ dần về $0$), cộng <strong>vô hạn</strong> số hạng lại vẫn ra một con số hữu hạn siêu đẹp: $S = \dfrac{u_1}{1 - q}$!`,
-        String.raw`<strong>Tiêm vắc-xin 2 bẫy lớn:</strong> Thứ nhất, chỉ được dùng $S = \frac{u_1}{1-q}$ khi $|q| < 1$ (nếu $q = 2$ mà thay vào ra số âm là vô lí!). Thứ hai, với bài toán thả quả bóng nảy, sau cú rơi đầu tiên, mỗi lần nảy tiếp theo bóng đều đi <strong>2 lượt: nảy LÊN rồi lại rơi XUỐNG</strong> nên phải nhân đôi!`
+        String.raw`Giờ cả lớp nhìn lên mô phỏng <strong>quả bóng thả từ 12 m</strong>: mỗi lần chạm đất nó nảy lên bằng một nửa độ cao trước ($6\text{ m} \to 3\text{ m} \to 1{,}5\text{ m}\dots$). Hãy liếc bộ đếm quãng đường: $12 \to 24 \to 30 \to 33 \to 34{,}5 \to \dots$ nó <strong>không hề chạy ra vô cực</strong> mà đứng khựng lại hội tụ về đúng <strong>$36\text{ m}$</strong> nhờ công thức $S = \dfrac{u_1}{1 - q}$!`,
+        String.raw`<strong>Tiêm vắc-xin 2 bẫy lớn:</strong> Thứ nhất, chỉ được dùng $S = \frac{u_1}{1-q}$ khi $|q| < 1$. Thứ hai, nhìn các vòng cung trên hình: sau cú rơi đầu $12\text{ m}$, mỗi nhịp sau bóng đều <strong>nảy LÊN rồi lại rơi XUỐNG</strong> (có gắn chữ $\times 2$ ngay đỉnh cung)!`
       ],
-      action: String.raw`So sánh nhanh 2 bảng: CSC (+d) vs CSN (×q). Vẽ nhanh đường zig-zag quả bóng nảy trên bảng để học sinh thấy bằng mắt 2 lượt lên – xuống.`,
+      action: String.raw`Khi mở Slide 15, bóng tự rơi 1 lượt cho cả lớp xem. Bấm nút "↺ Thả lại" thêm 1 lần nữa và chỉ tay vào bộ đếm quãng đường tăng dần tới 36,0 m cùng nhãn "6m (×2)", "3m (×2)".`,
       cfu: String.raw`Với dãy $1,\ 2,\ 4,\ 8,\dots$ có công bội $q = 2$, ta có áp dụng được công thức $S = \frac{u_1}{1-q}$ không? Vì sao? (Đáp án: KHÔNG, vì $|q| = 2 > 1$, tổng tăng ra $+\infty$!)`,
       answerKey: null
     },
@@ -319,13 +319,13 @@
       id: 19,
       duration: '2,5 phút',
       phase: 'I Do · Giảng trực giác',
-      goal: String.raw`Học sinh nhìn biểu đồ cột hiểu ngay Mốt nằm trong cột cao nhất và thuộc công thức Mo theo Δ₁, Δ₂.`,
+      goal: String.raw`Học sinh theo dõi hoạt họa 4 bước dựng cột & đường chéo hiểu ngay vị trí Mốt nằm trong cột cao nhất và thuộc công thức Mo theo Δ₁, Δ₂.`,
       say: [
-        String.raw`<strong>Mốt ($M_o$)</strong> trong tiếng Việt cứ hiểu nôm na là "mốt thời trang — cái nào <strong>đông người nhất</strong>"! Nhìn biểu đồ cột trên màn hình: cột nào cao nhất thì $M_o$ chắc chắn nằm lọt thỏm trong cột $[u_m; u_{m+1})$ đó!`,
-        String.raw`Nhưng nằm chính giữa hay lệch trái/phải? Nhìn 2 cột hàng xóm: cột bên trái cao hơn thì kéo $M_o$ lệch nhẹ sang trái một chút. Công thức viết siêu gọn: $M_o = u_m + \dfrac{\Delta_1}{\Delta_1 + \Delta_2}\cdot h$, trong đó $\Delta_1$ là độ cao hơn cột trái ($n_m - n_{m-1}$), $\Delta_2$ là độ cao hơn cột phải ($n_m - n_{m+1}$).`,
-        String.raw`<strong>Vắc-xin kiểm tra 2 giây:</strong> Tính xong luôn nhìn lại xem $M_o$ có nằm trong $[u_m; u_{m+1})$ không — nếu văng ra ngoài là bấm nhầm máy tính ngay! Còn nếu cột cao nhất đứng đầu tiên thì coi cột trái bằng $0$.`
+        String.raw`<strong>Mốt ($M_o$)</strong> trong tiếng Việt cứ hiểu nôm na là "mốt thời trang — nhóm nào <strong>đông người nhất</strong>"! Cả lớp nhìn hoạt họa 4 bước tự dựng trên màn hình: 5 cột tần số mọc lên → chọn ngay <strong>cột cao nhất $n_m$</strong> → nối 2 đường chéo tới 2 cột hàng xóm → gióng thẳng từ giao điểm xuống trục ngang ra đúng vị trí $M_o$!`,
+        String.raw`Từ 2 tam giác đồng dạng của 2 đường chéo đó, ta có công thức siêu gọn: $M_o = u_m + \dfrac{\Delta_1}{\Delta_1 + \Delta_2}\cdot h$, trong đó $\Delta_1 = n_m - n_{m-1}$ (hơn cột trái) và $\Delta_2 = n_m - n_{m+1}$ (hơn cột phải).`,
+        String.raw`<strong>Vắc-xin kiểm tra 2 giây:</strong> Tính xong luôn liếc xem $M_o$ có nằm lọt trong $[u_m; u_{m+1})$ không — nếu văng ra ngoài là bấm nhầm máy tính ngay! Còn nếu cột cao nhất đứng đầu tiên thì coi cột trái bằng $0$.`
       ],
-      action: String.raw`Chỉ trực tiếp đường gióng màu cam trên SVG Biểu đồ cột: đỉnh $n_m$, hai hàng xóm $n_{m-1}, n_{m+1}$ và điểm $M_o$ rơi ngay trong $[u_m; u_{m+1})$.`,
+      action: String.raw`Bấm nút "▶ Xem lại cách dựng Mₒ" 1 lần vừa chỉ vừa thuyết minh theo 4 nhịp: Dựng 5 cột → Chọn cột cao nhất nₘ → Vẽ 2 đường chéo → Thả đường gióng xuống Mₒ.`,
       cfu: String.raw`Nếu cột cao nhất có $n_m = 20$, cột trái là $12$ và cột phải là $15$, hỏi $\Delta_1$ và $\Delta_2$ bằng mấy? (Đáp án: $\Delta_1 = 20 - 12 = 8$, $\Delta_2 = 20 - 15 = 5$.)`,
       answerKey: null
     },
@@ -558,15 +558,15 @@
     /* ===================== SLIDE 33 · BÀI 5.3 (I DO) ===================== */
     {
       id: 33,
-      duration: '2,5 phút',
+      duration: '3 phút',
       phase: 'I Do · Giảng trực giác',
-      goal: String.raw`Học sinh hiểu trực giác hàm số liên tục ("vẽ không nhấc bút"), nắm điều kiện tìm tham số m và 2 điều kiện của Định lí Giá trị trung gian.`,
+      goal: String.raw`Học sinh trực tiếp kéo điểm trên đồ thị phân biệt Hàm liên tục (lấp khít lỗ) vs Gián đoạn (lệch điểm) và nắm 2 điều kiện Định lí GTTG.`,
       say: [
-        String.raw`Đây là mảnh lý thuyết <strong>cuối cùng</strong> của cả Học kỳ 1 rồi đấy cả lớp! Hàm số <strong>liên tục</strong> chỉ có 1 hình ảnh duy nhất: <strong>đặt bút vẽ đồ thị một mạch không nhấc bút lên</strong>! Về mặt công thức, đường tiến lại gần $x_0$ ($\lim_{x\to x_0} f(x)$) phải khớp khít đúng vào chấm $f(x_0)$: $\lim_{x\to x_0} f(x) = f(x_0)$.`,
-        String.raw`Từ tính liền nét đó sinh ra <strong>Định lí Giá trị trung gian</strong> siêu dễ hiểu: muốn đi bộ liền mạch từ bờ bên dưới trục hoành ($f(a) < 0$) sang bờ bên trên ($f(b) > 0$) mà không bay qua, bạn <strong>bắt buộc phải đi ngang qua cầu $y = 0$ ít nhất 1 lần</strong> — tức là phương trình $f(x) = 0$ có ít nhất 1 nghiệm trong $(a; b)$!`,
-        String.raw`<strong>Vắc-xin tự luận:</strong> Khi chứng minh có nghiệm, luôn viết đủ 2 gạch đầu dòng: (1) Liên tục trên đoạn $[a; b]$, và (2) $f(a)\cdot f(b) < 0$. Thiếu ý (1) bị trừ mất nửa số điểm câu đó đấy!`
+        String.raw`Đây là mảnh lý thuyết <strong>cuối cùng</strong> của cả Học kỳ 1 rồi đấy cả lớp! Nhìn lên mô phỏng đồ thị $y = x + 2$ tại $x_0 = 2$: khi ta bấm <strong>"▶ Chạy x → 2"</strong>, điểm chấm chạy từ cả bên trái lẫn bên phải đều tiến sát về độ cao $\lim_{x\to 2} f(x) = 4$. Ở chế độ <strong>"Lấp lỗ: f(2) = 4"</strong>, chấm xanh bịt khít lỗ tròn — ta vẽ 1 nét <strong>không nhấc bút</strong> nên hàm <strong>liên tục</strong>!`,
+        String.raw`Bây giờ thầy/cô bấm sang nút <strong>"Lệch điểm: f(2) = 2"</strong>: hai bên vẫn tiến về $4$, nhưng điểm thật $f(2)$ lại tụt xuống tận $2$ để lại một lỗ thủng đỏ → phải nhấc bút lên nên hàm <strong>gián đoạn</strong>! Nhìn phát hiểu ngay vì sao điều kiện liên tục là $\lim_{x\to x_0} f(x) = f(x_0)$ đúng không nào?`,
+        String.raw`Từ tính liền nét đó sinh ra <strong>Định lí Giá trị trung gian</strong>: đi liền mạch từ bờ âm ($f(a) < 0$) sang bờ dương ($f(b) > 0$) bắt buộc phải cắt cầu $y = 0$ ít nhất 1 lần! Nhớ vắc-xin tự luận: luôn viết đủ 2 ý <strong>(1) liên tục trên $[a; b]$</strong> và <strong>(2) $f(a)\cdot f(b) < 0$</strong> nhé!`
       ],
-      action: String.raw`Vẽ nhanh trên bảng 1 đường liền cắt trục Ox từ dưới âm lên trên dương để minh họa "qua cầu y = 0", và 1 đường bị đứt lỗ ở $x_0$ để minh họa gián đoạn.`,
+      action: String.raw`Ở chế độ mặc định "Lấp lỗ: f(2) = 4", bấm "▶ Chạy x → 2" để lớp thấy chấm vàng tiến từ trái và phải vào khớp điểm xanh (2; 4). Sau đó bấm tab "Lệch điểm: f(2) = 2" và kéo nhẹ thanh trượt qua mốc x = 2 để lớp thấy điểm nhảy tụt xuống y = 2!`,
       cfu: String.raw`Nếu $f(0) = 2$ và $f(1) = 5$ (cùng dương), Định lí Giá trị trung gian có đủ kết luận phương trình $f(x) = 0$ có nghiệm trong $(0; 1)$ không? (Đáp án: KHÔNG! Phải trái dấu tức $f(a)\cdot f(b) < 0$ mới chắc chắn cắt trục hoành!)`,
       answerKey: null
     },

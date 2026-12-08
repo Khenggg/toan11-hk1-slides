@@ -50,9 +50,13 @@
   --svg-warn: #D97706;
   --svg-warn-soft: rgba(217, 119, 6, 0.14);
   --svg-ok: #059669;
+  --svg-ok-soft: rgba(5, 150, 105, 0.14);
+  --svg-cot: #9333EA;
+  --svg-cot-soft: rgba(147, 51, 234, 0.13);
   --svg-danger: #DC2626;
   --svg-fill: #FFFFFF;
 
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -100,6 +104,9 @@
   --svg-warn: #FBBF24;
   --svg-warn-soft: rgba(251, 191, 36, 0.16);
   --svg-ok: #34D399;
+  --svg-ok-soft: rgba(52, 211, 153, 0.16);
+  --svg-cot: #C084FC;
+  --svg-cot-soft: rgba(192, 132, 252, 0.18);
   --svg-danger: #F87171;
   --svg-fill: #111B2E;
 }
@@ -2214,4 +2221,376 @@ strong {
   color: var(--ink-secondary);
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+}
+
+/* ==========================================================================
+   Interactive Concept Simulations (.anim-lab — 60fps SVG, iPhone 14 Touch Safe)
+   Strict motion rules: explicit properties only, gated :hover, reduced-motion ready
+   ========================================================================== */
+
+.anim-lab {
+  background: var(--bg-card);
+  border: 1.5px solid var(--accent-border);
+  border-radius: 14px;
+  padding: 10px 11px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-width: 100%;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  touch-action: pan-y;
+}
+
+.anim-stage {
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 4px;
+  overflow: hidden;
+}
+
+.anim-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Focus + Context smooth opacity transitions */
+.anim-layer {
+  transition: opacity 220ms var(--ease-out);
+}
+
+.anim-dim {
+  opacity: 0.2 !important;
+}
+
+/* Focus tabs (e.g. All | cos | sin | tan | cot) */
+.anim-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.anim-tab {
+  flex: 1 1 auto;
+  min-height: 34px;
+  padding: 4px 8px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 120ms var(--ease-out);
+}
+
+.anim-tab:active {
+  transform: scale(0.97);
+}
+
+.anim-tab.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .anim-tab.is-active {
+  color: #0B1120;
+}
+
+.anim-tab[data-tone="cos"].is-active {
+  background: var(--svg-accent);
+  border-color: var(--svg-accent);
+  color: #FFFFFF;
+}
+
+.anim-tab[data-tone="sin"].is-active {
+  background: var(--svg-warn);
+  border-color: var(--svg-warn);
+  color: #FFFFFF;
+}
+
+.anim-tab[data-tone="tan"].is-active {
+  background: var(--svg-ok);
+  border-color: var(--svg-ok);
+  color: #FFFFFF;
+}
+
+.anim-tab[data-tone="cot"].is-active {
+  background: var(--svg-cot);
+  border-color: var(--svg-cot);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .anim-tab[data-tone="cos"].is-active,
+[data-theme="dark"] .anim-tab[data-tone="sin"].is-active,
+[data-theme="dark"] .anim-tab[data-tone="tan"].is-active,
+[data-theme="dark"] .anim-tab[data-tone="cot"].is-active {
+  color: #0B1120;
+}
+
+/* Proof callout inside lab */
+.anim-proof {
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-ink);
+  font-size: 12.6px;
+  line-height: 1.5;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+.anim-proof strong,
+.anim-proof .katex {
+  color: inherit;
+}
+
+.anim-proof[data-tone="sin"] {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-ink);
+}
+
+.anim-proof[data-tone="tan"] {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-ink);
+}
+
+.anim-proof[data-tone="cot"] {
+  background: var(--svg-cot-soft);
+  border-color: var(--svg-cot);
+  color: var(--ink-primary);
+}
+
+.anim-proof[data-tone="danger"] {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger-ink);
+}
+
+/* Playback + Range slider row */
+.anim-ctrl-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.anim-play-btn {
+  min-height: 36px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1.5px solid var(--accent);
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: background-color 150ms var(--ease-out), transform 120ms var(--ease-out);
+}
+
+[data-theme="dark"] .anim-play-btn {
+  color: #0B1120;
+}
+
+.anim-play-btn:active {
+  transform: scale(0.97);
+}
+
+.anim-range {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+  touch-action: none;
+}
+
+.anim-angle-pill {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  padding: 4px 7px;
+  border-radius: 8px;
+  min-width: 48px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* Quick preset chips */
+.anim-presets {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.anim-chip {
+  min-height: 32px;
+  padding: 2px 3px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), color 140ms var(--ease-out);
+}
+
+.anim-chip.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* 4-value live readout grid */
+.anim-readout-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.anim-readout {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-top: 2.5px solid var(--accent);
+  border-radius: 9px;
+  padding: 5px 4px;
+  text-align: center;
+  min-width: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.anim-readout[data-tone="cos"] { border-top-color: var(--svg-accent); }
+.anim-readout[data-tone="sin"] { border-top-color: var(--svg-warn); }
+.anim-readout[data-tone="tan"] { border-top-color: var(--svg-ok); }
+.anim-readout[data-tone="cot"] { border-top-color: var(--svg-cot); }
+
+.anim-readout-name {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--ink-muted);
+  line-height: 1.2;
+}
+
+.anim-readout-val {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.anim-readout-val.is-undef {
+  color: var(--danger-ink);
+  font-size: 11px;
+}
+
+/* Bounce & Mode compact status bar */
+.anim-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.anim-metric {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 4px 9px;
+  border-radius: 8px;
+}
+
+/* Mode Histogram Staged SVG Reveal (diagram-animation) */
+.mode-bar {
+  transform-box: view-box;
+  transform-origin: center 130px;
+  transform: scaleY(0);
+  transition: transform 420ms var(--ease-out), opacity 220ms var(--ease-out);
+}
+
+.mode-bar.is-shown {
+  transform: scaleY(1);
+}
+
+.mode-draw-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 440ms var(--ease-out), opacity 180ms var(--ease-out);
+}
+
+.mode-draw-line.is-drawn {
+  stroke-dashoffset: 0;
+}
+
+.mode-fade {
+  opacity: 0;
+  transition: opacity 260ms var(--ease-out);
+}
+
+.mode-fade.is-shown {
+  opacity: 1;
+}
+
+/* Hover strictly gated for fine pointer devices (never sticky on iPhone 14 touch) */
+@media (hover: hover) and (pointer: fine) {
+  .anim-tab:hover:not(.is-active),
+  .anim-chip:hover:not(.is-active) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .anim-play-btn:hover {
+    background: var(--accent-hover);
+  }
+}
+
+/* Reduced motion: keep clear final state, eliminate transform-heavy / rapid motion */
+@media (prefers-reduced-motion: reduce) {
+  .mode-bar {
+    transform: scaleY(1);
+    transition: opacity 150ms ease;
+  }
+
+  .mode-draw-line {
+    stroke-dashoffset: 0;
+    transition: opacity 150ms ease;
+  }
+
+  .anim-tab,
+  .anim-play-btn,
+  .anim-layer,
+  .mode-fade {
+    transition-duration: 0.01ms !important;
+  }
 }
